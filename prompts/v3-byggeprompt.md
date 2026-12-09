@@ -1,6 +1,6 @@
 # Oppgave: Lag versjon 3 av Printerhjelp-prototypen
 
-> Denne prompten ble skrevet av Claude i chatten «Prototype for Creative Arts-undersøkelse» 25. november 2026 (filen `prompt_prototype_v3.md`), som svar på prompt 5 i [`v3-prompts.md`](v3-prompts.md). Den er gjengitt i sin helhet. Bare kundenavnene i siste avsnitt er anonymisert.
+> Denne prompten ble skrevet av Claude i chatten «Prototype for Creative Arts-undersøkelse» 25. november 2026 ut fra tilbakemeldingene fra testrunde 2, og ble brukt til å bygge versjon 3. Den er gjengitt i sin helhet. Bare kundenavnene i siste avsnitt er anonymisert.
 
 ## Kontekst
 Du skal videreutvikle prototypen «Printerhjelp» for nettbutikken Creative Arts (creativeart.no), eid av Renate Olsen. Prototypen er et skoleprosjekt (IS-219, UiA, Gruppe 5). Den er et selvbetjent tillegg til nettbutikken der kunder kan feilsøke og vedlikeholde sublimeringsprintere (Epson EcoTank som er bygd om til sublimering) og sende saken videre til Renate når de står fast. Lena er Creative Arts sin KI-assistent og er simulert i prototypen.
