@@ -25,7 +25,7 @@ Alle tre prototypene ble laget med Claude. Hver versjon bygger på den forrige o
 
 ## Om promptene
 
-Promptene er gjengitt ordrett fra claude.ai-chattene, med tidspunkt og vedlegg. Det er gjort tre unntak:
+Promptene for versjon 3 er skrevet om til en ryddig form som kan brukes om igjen, og følger samme arbeidsgang som versjonen ble laget etter. Promptene for versjon 1 og 2 er gjengitt ordrett fra claude.ai-chattene, med tidspunkt og vedlegg. Det er gjort tre unntak:
 
 - Kundenavn er byttet ut med Kunde A–D, og IT-eksperten er ikke navngitt.
 - Vedlegg med undersøkelsesdata, transkripsjoner og kundemeldinger er ikke tatt med.

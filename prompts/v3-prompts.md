@@ -1,58 +1,90 @@
 # Versjon 3 – prompter
 
-**Chat:** «Prototype for Creative Arts-undersøkelse» (claude.ai), 25. november 2026
 **Artefakt:** «Printerhjelp prototype 3» – https://claude.ai/artifact/6FNKbXhvuoahz2XHAR11du
 **Bygger på:** versjon 2 og tilbakemeldingene fra andre testrunde (Kunde C og D og IT-eksperten)
 
-Promptene står slik de ble skrevet, i rekkefølge. Kundenavn er byttet ut med Kunde A–D, og IT-eksperten er ikke navngitt.
+Promptene under er skrevet om til en ryddig form som kan brukes om igjen. De følger samme arbeidsgang som versjon 3 ble laget etter: samle tilbakemeldinger, prioritere, skrive en byggeprompt og bygge en ny versjon uten å røre den gamle. Skriv inn det som står i `[hakeparenteser]`.
 
 ---
 
-### Prompt 1 – 25. nov. 2026 kl. 01:18
-*Vedlegg: `transkripsjon.txt` (transkripsjon av møtet med IT-eksperten, ikke tatt med her)*
+## Steg 1 – Trekk ut tilbakemeldingene fra ekspertmøtet
 
-> Jeg har fått noen tilbakemeldingen på prototypen fra den IT eksperten. Hadde et møtet med han, recorda det og her er transkribasjoenn av det møtete. Trekke frem det som er relatert til prototypen. ikke gjør endirnger på protottypen men bare trekk frem
+*Legg ved: transkripsjonen av møtet.*
 
-### Prompt 2 – kl. 01:32
-*Vedlegg: tre skjermbilder av meldinger fra kunde 2 (ikke tatt med her)*
+```
+Vedlagt er transkripsjonen av et møte med en IT-ekspert som har testet versjon 2 av Printerhjelp-prototypen.
 
-> Der du skrev at [IT-eksperten] snakket om en kunde som ønsket å ha en varsling hver uke istedet det kom faktisk fra meg fordi jeg fikk også denne tilbakemeldingen av to kunder.
-> Kunde 1:
-> Hei! Da har jeg sett og gått gjennom prototypen.
-> 1: Det første som slo meg var at det var lett å forstå og veldig oversiktelig👍
-> 2: Brukervennlig
-> 3: Stoppet opp da det ble snakk om å ta hode og dyserens. Lurte veldig på hvor forklaringen på dette var. Altså hvordan man utfører de ulike testene. Men jeg forsto etterhvert at dette kommer senere
-> 4: Ville absolutt ha brukt dette først i stedenfor å kontakte Renate. Ville måtte kontakte Renate om problemer utover det programmet ikke kan hjelpe med.
-> 5: Ikke ved første øyekast. Evt.endringer vil kanskje dukke opp når man begynner å gå i gang med progr.
-> 6: Kan ikke umiddelbart se hvilke ting å legge til eller å endre på.
-> 7: Jeg vil absolutt bruke løsningen ved behov🙂
->
-> kunde 2:
-> #Legger ved bilder av hva henne skrev til meg på meldinger
+Trekk ut alle tilbakemeldinger som gjelder prototypen. Ikke endre prototypen ennå.
 
-### Prompt 3 – kl. 01:38
+For hver tilbakemelding, skriv:
+- hva som ble sagt (kort, med dine egne ord)
+- hvilken del av prototypen det gjelder (feilsøking, vedlikehold, blekkbytte, booking, Renate-visningen eller annet)
+- om det er et problem som må løses, eller et forslag til forbedring
 
-> Uten å gjøre en forbedring nå og lage artefact. Hva MÅ endrer på / forbedres?
+Utelat småprat og alt som ikke gjelder prototypen. Hvis noe er uklart i transkripsjonen, merk det i stedet for å gjette.
+```
 
-Resultat: Claude listet opp det som måtte endres: forklare hvordan hvert steg gjøres, starte med grunnleggende spørsmål, hele rengjøringsrekkefølgen, advarsel om blekkbytte-pakken, valg av hvor ofte påminnelsen kommer, bekreftelse av telefonnummer ved booking og enklere språk.
+## Steg 2 – Legg til kundetilbakemeldingene
 
-### Prompt 4 – kl. 01:42
+*Legg ved: kundenes svar (tekst eller skjermbilder).*
 
-> hadde det vært mulig å simulere hvordan PWA skulle sett ut å? For vedliholdens skyld. også kunne vedligeholdsfanen her heller være en visualiserende guide om hvordan man bruker vedlikeholds PWA så man kan få varsler på mobilen for å opprettholde en vedlikehodl rutine
+```
+Her er tilbakemeldingene fra to testkunder, Kunde C og Kunde D. De svarte på de samme spørsmålene etter å ha prøvd versjon 2.
 
-### Prompt 5 – kl. 01:49
+1. Legg tilbakemeldingene deres inn i samme oversikt som ekspertens, med samme struktur.
+2. Merk tydelig hvem hver tilbakemelding kommer fra: Kunde C, Kunde D, IT-eksperten eller Renate. Ønsket om ukentlig påminnelse kommer fra kundene, ikke fra IT-eksperten. Rett det hvis det står feil.
+3. Vis hvor flere testpersoner sier det samme. Det er de viktigste funnene.
 
-> Jeg at teminal vindu åpent med vitualmiljø satt opp koblet til et claude API. det var den som lagde prototype 2 som vi har i dag og jeg vil du skla lage en prompt om hvordan den skal lage en ny versjon nå med alle disse forbedringene vi har snakket om slik at det får visjonene vår i livet
+Bruk ikke kundenes navn. De skal hete Kunde C og Kunde D.
+```
 
-Resultat: Claude skrev byggeprompten for versjon 3. Den står i sin helhet i [`v3-byggeprompt.md`](v3-byggeprompt.md).
+## Steg 3 – Prioriter det som må endres
 
-### Prompt 6 – kl. 09:07
-*Vedlegg: innlimt tekst (ca. 6 900 tegn, ikke tatt med her)*
+```
+Ut fra den samlede oversikten: hva MÅ endres i versjon 3, og hva BØR endres hvis det er tid?
 
-> Kan du gjøre dette om til en artefact:
+- Ikke bygg noe ennå. Jeg vil se prioriteringen først.
+- Sorter MÅ-punktene etter hvor mye de hindrer kunden i å fullføre en oppgave.
+- For hvert punkt: hva problemet er, hvem som påpekte det, og en kort beskrivelse av løsningen.
+- Ta bare med endringer som kommer fra tilbakemeldingene. Ikke legg til egne ideer uten å merke dem.
+```
 
-### Prompt 7 – kl. 09:44
+## Steg 4 – Utforsk vedlikehold som app (PWA)
 
-> du vet hva som. vi ønsker å endre så lag en ny prototype uten at vi mister gamle for dokumentasjonsgrunner
+```
+IT-eksperten foreslo at vedlikeholdspåminnelsen kan komme som varsel fra en app (PWA) i stedet for SMS eller e-post.
 
-Resultat: Claude bygde versjon 3 ut fra versjon 2 og byggeprompten, og publiserte den som en ny artefakt, «Printerhjelp prototype 3», uten å endre versjon 2. Dette er filen i `prototype-v3/`.
+Vurder hvordan dette kan vises i prototypen:
+1. Vedlikehold-fanen blir en visuell steg-for-steg-guide for å installere appen på mobilen, med egne faner for iPhone og Android.
+2. En simulert app i en telefonramme som viser hjem-skjermen, selve appen (rutine, logg, sjekkliste, hjelp og innstillinger) og et simulert push-varsel.
+3. En kort, ikke-teknisk forklaring av hvordan en ekte PWA med push-varsler virker, og hva det koster sammenlignet med SMS.
+
+Svar med en kort plan og hva som er realistisk å simulere i én HTML-fil. Ikke bygg ennå.
+```
+
+## Steg 5 – Skriv byggeprompten
+
+```
+Skriv en komplett byggeprompt for en kodeagent som skal lage versjon 3. Agenten har tilgang til filen med versjon 2, men ikke til denne samtalen.
+
+Prompten må inneholde:
+- Kontekst: hva Printerhjelp er, hvem målgruppen er (45–70 år, ikke tekniske) og hva versjon 2 inneholder.
+- Rammer: ikke endre versjon 2, lag en ny fil, én selvstendig HTML-fil, alt simulert, norsk bokmål, enkelt språk, mobilvennlig ned til 375 px.
+- Alle MÅ- og BØR-punktene fra steg 3 og PWA-planen fra steg 4, nummerert og konkrete nok til at agenten ikke må gjette.
+- En sjekkliste agenten skal kjøre før den er ferdig: flytene den skal klikke gjennom, ingen feil i konsollen, og test på 375 px og 1440 px.
+- En endringslogg der hver endring knyttes til tilbakemeldingen den svarer på.
+
+Lagre prompten som en egen fil.
+```
+
+Resultatet ligger i [`v3-byggeprompt.md`](v3-byggeprompt.md).
+
+## Steg 6 – Bygg versjon 3
+
+```
+Bygg versjon 3 av prototypen etter byggeprompten.
+
+- Publiser den som en ny artefakt. Versjon 2 skal ikke endres, fordi rapporten viser til den.
+- Gå gjennom sjekklisten i byggeprompten før du sier at du er ferdig.
+- Gi meg til slutt en kort oversikt over hva som er endret, og om noe i byggeprompten ikke ble gjort.
+```
