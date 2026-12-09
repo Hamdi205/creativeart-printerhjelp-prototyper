@@ -9,7 +9,7 @@ Alle tre prototypene ble laget med Claude. Hver versjon bygger på den forrige o
 | Versjon | Mappe | Live-versjon | Prompter | Bygger på |
 |---|---|---|---|---|
 | 1 | [`prototype-v1/`](prototype-v1/) | [Åpne](https://claude.ai/artifact/2Xh2jP2EDEQF6xGMB3ixtG) | [`prompts/v1-prompts.md`](prompts/v1-prompts.md) | Undersøkelsesdataene fra Creative Arts |
-| 2 | [`prototype-v2/`](prototype-v2/) | [Åpne](https://claude.ai/artifact/8CRwbM5G3BZSwh5NaGhcob) | [`prompts/v2-prompts.md`](prompts/v2-prompts.md) | Versjon 1 + testrunde 1 (Kunde A og B, IT-eksperten, Renate) |
+| 2 | [`prototype-v2/`](prototype-v2/) | [Åpne](https://claude.ai/artifact/8CRwbM5G3BZSwh5NaGhcob) | [`prompts/v2-prompts.md`](prompts/v2-prompts.md) og [`prompts/v2-byggeprompt.md`](prompts/v2-byggeprompt.md) | Versjon 1 + testrunde 1 (Kunde A og B, IT-eksperten, Renate) |
 | 3 | [`prototype-v3/`](prototype-v3/) | [Åpne](https://claude.ai/artifact/6FNKbXhvuoahz2XHAR11du) | [`prompts/v3-prompts.md`](prompts/v3-prompts.md) og [`prompts/v3-byggeprompt.md`](prompts/v3-byggeprompt.md) | Versjon 2 + testrunde 2 (Kunde C og D, IT-eksperten) |
 
 ## Kjøre prototypene
@@ -29,4 +29,4 @@ Promptene er gjengitt ordrett fra claude.ai-chattene, med tidspunkt og vedlegg. 
 
 - Kundenavn er byttet ut med Kunde A–D, og IT-eksperten er ikke navngitt.
 - Vedlegg med undersøkelsesdata, transkripsjoner og kundemeldinger er ikke tatt med.
-- Grunnprompten til versjon 2 ble kjørt i en terminal mot Claude API og finnes ikke i chattene. Se [`prompts/v2-prompts.md`](prompts/v2-prompts.md).
+- Byggeprompten til versjon 2 ble kjørt i en terminal mot Claude API og er ikke lagret. [`prompts/v2-byggeprompt.md`](prompts/v2-byggeprompt.md) er rekonstruert i samme form som byggeprompten for versjon 3.

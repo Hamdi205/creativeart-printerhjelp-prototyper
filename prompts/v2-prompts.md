@@ -7,7 +7,7 @@ Versjon 2 ble laget i to trinn.
 
 ## Trinn 1: Prototype 2.0 bygges som HTML-fil
 
-Selve grunnprompten for versjon 2 ble kjørt i et terminalvindu koblet til Claude API, ikke i claude.ai. Den prompten finnes derfor ikke i chattene. De første forsøkene i terminalen ble avbrutt av token-grensen. Arbeidet ble fullført i chatten under.
+Versjon 2 ble laget på samme måte som versjon 3: med en byggeprompt kjørt i et terminalvindu koblet til Claude API. Den opprinnelige prompten er ikke lagret. En rekonstruert byggeprompt i samme form ligger i [`v2-byggeprompt.md`](v2-byggeprompt.md). De første forsøkene i terminalen ble avbrutt av token-grensen. Arbeidet ble fullført i chatten under.
 
 **Chat:** «Token-grense og prototype-kostnad» (claude.ai), 22. november 2026
 
