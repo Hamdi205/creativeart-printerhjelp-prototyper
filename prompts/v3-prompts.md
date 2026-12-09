@@ -7,38 +7,15 @@ Promptene under er skrevet om til en ryddig form som kan brukes om igjen. De fø
 
 ---
 
-## Steg 1 – Trekk ut tilbakemeldingene fra ekspertmøtet
+## Steg 1 – Bruk notatene fra kundene og eksepertmøtet og trekk hvordan konkret løse dette 
+'''
 
-*Legg ved: transkripsjonen av møtet.*
+Her har jeg vedlagt notatene som inneholder tilbakemeldingene. Bruk tilbakemeldingene til å bygge på artefacte
 
-```
-Vedlagt er transkripsjonen av et møte med en IT-ekspert som har testet versjon 2 av Printerhjelp-prototypen.
+'''
 
-Trekk ut alle tilbakemeldinger som gjelder prototypen. Ikke endre prototypen ennå.
 
-For hver tilbakemelding, skriv:
-- hva som ble sagt (kort, med dine egne ord)
-- hvilken del av prototypen det gjelder (feilsøking, vedlikehold, blekkbytte, booking, Renate-visningen eller annet)
-- om det er et problem som må løses, eller et forslag til forbedring
-
-Utelat småprat og alt som ikke gjelder prototypen. Hvis noe er uklart i transkripsjonen, merk det i stedet for å gjette.
-```
-
-## Steg 2 – Legg til kundetilbakemeldingene
-
-*Legg ved: kundenes svar (tekst eller skjermbilder).*
-
-```
-Her er tilbakemeldingene fra to testkunder, Kunde C og Kunde D. De svarte på de samme spørsmålene etter å ha prøvd versjon 2.
-
-1. Legg tilbakemeldingene deres inn i samme oversikt som ekspertens, med samme struktur.
-2. Merk tydelig hvem hver tilbakemelding kommer fra: Kunde C, Kunde D, IT-eksperten eller Renate. Ønsket om ukentlig påminnelse kommer fra kundene, ikke fra IT-eksperten. Rett det hvis det står feil.
-3. Vis hvor flere testpersoner sier det samme. Det er de viktigste funnene.
-
-Bruk ikke kundenes navn. De skal hete Kunde C og Kunde D.
-```
-
-## Steg 3 – Prioriter det som må endres
+## Steg 2 – Prioriter det som må endres
 
 ```
 Ut fra den samlede oversikten: hva MÅ endres i versjon 3, og hva BØR endres hvis det er tid?
@@ -49,7 +26,7 @@ Ut fra den samlede oversikten: hva MÅ endres i versjon 3, og hva BØR endres hv
 - Ta bare med endringer som kommer fra tilbakemeldingene. Ikke legg til egne ideer uten å merke dem.
 ```
 
-## Steg 4 – Utforsk vedlikehold som app (PWA)
+## Steg 3 – Utforsk vedlikehold som app (PWA)
 
 ```
 IT-eksperten foreslo at vedlikeholdspåminnelsen kan komme som varsel fra en app (PWA) i stedet for SMS eller e-post.
@@ -62,7 +39,7 @@ Vurder hvordan dette kan vises i prototypen:
 Svar med en kort plan og hva som er realistisk å simulere i én HTML-fil. Ikke bygg ennå.
 ```
 
-## Steg 5 – Skriv byggeprompten
+## Steg 4 – Skriv byggeprompten
 
 ```
 Skriv en komplett byggeprompt for en kodeagent som skal lage versjon 3. Agenten har tilgang til filen med versjon 2, men ikke til denne samtalen.
@@ -79,7 +56,7 @@ Lagre prompten som en egen fil.
 
 Resultatet ligger i [`v3-byggeprompt.md`](v3-byggeprompt.md).
 
-## Steg 6 – Bygg versjon 3
+## Steg 5 – Bygg versjon 3
 
 ```
 Bygg versjon 3 av prototypen etter byggeprompten.
