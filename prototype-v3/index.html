@@ -1,0 +1,1103 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Printerhjelp prototype 3</title>
+<!--
+Merk: Utseendet på nettsiden er tilnærmet etter skjermbildet av creativeart.no som ligger i tilbakemeldingsdokumentet
+(mørkerød toppstripe, grå header, rødt søkefelt, versaler i menyen, serif-overskrifter, grått nyhetsbrevfelt).
+Skjermbildene del 1–3 kom ikke gjennom, så farger og detaljer er justerbare i :root og klassene .topred, header.site og footer.site.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Libre+Baskerville:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#B0120A;--red-d:#8f0e08;--ink:#222;--mut:#5d5e60;--line:#dcdcdc;--soft:#f3f3f3;--grey:#ebebeb;--green:#1f5130;--greenbg:#E3F1E6;--warnbg:#FDECEE;--warn:#8A0B1F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Cabin,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--ink);background:#fff;line-height:1.5;font-size:16px}
+h1,h2,h3,h4{margin:0;font-family:Cabin,system-ui,sans-serif}
+button{font:inherit;cursor:pointer;color:inherit}
+button:disabled{cursor:not-allowed;opacity:.5}
+a{color:var(--ink)}a:hover{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[tabindex="-1"]:focus{outline:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== butikk (etter creativeart.no) ===== */
+.ribbon{background:#fff8e6;color:#5c4a00;font-size:12px;text-align:center;padding:5px 12px;border-bottom:1px solid #ecdca8;display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;align-items:center}
+.ribbon button{background:#fff;border:1px solid #cdb86a;border-radius:999px;font-size:12px;font-weight:600;min-height:32px;padding:0 12px}
+.topred{background:var(--red);color:#fff;font-size:13px;display:flex;align-items:center;gap:18px;padding:7px clamp(16px,4vw,40px)}
+.topred .soc{display:flex;gap:10px;flex:none}
+.topred .soc a{width:22px;height:22px;display:grid;place-items:center;color:#fff;text-decoration:none;font-size:13px;font-weight:700}
+.topred p{margin:0;flex:1;text-align:center;font-weight:600;letter-spacing:.02em}
+.wrap{max-width:1280px;margin:0 auto;padding-left:clamp(16px,4vw,40px);padding-right:clamp(16px,4vw,40px)}
+header.site{background:var(--grey)}
+.hrow{display:flex;align-items:center;gap:24px;padding-top:16px;padding-bottom:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#111}
+.logo b{font-family:'Brush Script MT','Segoe Script','Snell Roundhand',cursive;font-style:italic;font-weight:400;font-size:34px;line-height:1}
+.logo b i{color:var(--red);font-style:italic}
+.search{flex:1 1 320px;display:flex;max-width:620px}
+.search input{flex:1;min-width:0;font:inherit;min-height:44px;border:1px solid var(--red);border-right:0;background:#fff;padding:0 14px;border-radius:2px 0 0 2px}
+.search button{width:48px;min-height:44px;border:1px solid var(--red);background:#fff;display:grid;place-items:center;border-radius:0 2px 2px 0}
+.icons{display:flex;gap:6px;margin-left:auto}
+.ibtn{width:44px;height:44px;border:0;background:transparent;display:grid;place-items:center;position:relative}
+.cartn{position:absolute;top:4px;right:2px;background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:10px;min-width:18px;height:18px;line-height:18px;text-align:center;padding:0 4px}
+nav.main{display:flex;flex-wrap:wrap;gap:0 26px;font-size:13px;font-weight:600;text-transform:uppercase;padding-bottom:6px}
+nav.main a{text-decoration:none;padding:10px 0;display:inline-flex;align-items:center;gap:4px}
+nav.main a.sm{text-transform:none}
+nav.main svg{width:10px;height:10px}
+main.shop{padding-top:26px;padding-bottom:64px}
+.crumb{margin:0 0 14px;font-size:13px;color:var(--mut)}.crumb a{color:var(--mut)}
+h1.title{font-family:'Libre Baskerville',Georgia,serif;font-weight:700;font-size:clamp(28px,4vw,38px);line-height:1.15;margin-bottom:10px}
+.infostrip{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;border:1px solid #e7bcb8;background:#fbf0ef;border-radius:4px;padding:12px 16px;margin:24px 0 22px}
+.infostrip .l{display:flex;gap:12px;align-items:center;flex:1 1 380px;min-width:0}
+.circ{width:40px;height:40px;flex:none;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center}
+.toolbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:8px 0}
+.tbtn{min-height:44px;padding:0 16px;border:1px solid #bdbdbd;background:#fff;border-radius:2px;font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:28px 20px}
+.pcard{display:flex;flex-direction:column;gap:6px}
+.pimg{aspect-ratio:1/1;background:var(--grey);display:grid;place-items:center;padding:22%}
+.pimg div{width:100%;height:100%;box-shadow:6px 6px 0 rgba(0,0,0,.08)}
+.pcard .st{margin:4px 0 0;font-size:12px;font-weight:700;color:#2f6b3a;text-transform:uppercase;letter-spacing:.04em}
+.pcard h2{font-size:15px;font-weight:500;line-height:1.35}
+footer.site{background:var(--grey)}
+.news{padding-top:34px;padding-bottom:24px;text-align:center}
+.news .tt{margin:0 0 18px;text-align:left;max-width:520px;font-weight:600;color:#444}
+.news form{display:flex;max-width:520px}
+.news input{flex:1;min-width:0;font:inherit;min-height:44px;border:1px solid #bdbdbd;padding:0 12px;background:#fff}
+.news button.go{min-height:44px;padding:0 18px;border:0;background:#5a5a5e;color:#fff;font-weight:600}
+.totop{display:block;text-align:center;color:var(--red);text-decoration:none;font-size:14px;padding:8px 0 22px}
+.fbot{background:#dcdcdc;border-top:1px solid #cfcfcf}
+.fbot .in{padding-top:26px;padding-bottom:26px;display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;font-size:14px}
+.fbot nav{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+.flink{background:transparent;border:0;padding:0;color:var(--red);text-decoration:underline;font-size:14px;min-height:24px;font-weight:600}
+
+/* flytende knapp + Lena-teaser */
+.fab{position:fixed;right:20px;bottom:20px;z-index:20;background:var(--red);color:#fff;border:0;border-radius:999px;font-weight:700;min-height:56px;padding:0 22px 0 16px;display:inline-flex;align-items:center;gap:10px;box-shadow:0 10px 28px rgba(176,18,10,.35)}
+.fab:focus-visible{outline-color:#111;outline-offset:3px}
+.fab[hidden],.teaser[hidden]{display:none}
+.teaser{position:fixed;right:20px;bottom:90px;z-index:20;max-width:310px;background:#fff;border:1px solid var(--line);border-radius:16px 16px 4px 16px;box-shadow:0 10px 28px rgba(0,0,0,.2);padding:12px 40px 12px 12px;animation:pop .3s ease-out}
+.teaser button.open{background:none;border:0;padding:0;text-align:left;display:flex;gap:10px;align-items:flex-start}
+.teaser .x{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:transparent;font-size:20px;color:var(--mut)}
+@keyframes pop{from{transform:translateY(8px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+
+/* ===== panel ===== */
+#panelwrap,#adminwrap{position:fixed;inset:0;z-index:30;display:flex}
+#panelwrap{justify-content:flex-end}
+#panelwrap[hidden],#adminwrap[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(20,20,20,.45);border:0;padding:0;cursor:default}
+.panel{position:relative;width:100%;max-width:500px;height:100vh;height:100dvh;background:#fff;display:flex;flex-direction:column;box-shadow:-12px 0 36px rgba(0,0,0,.18);animation:slide .22s ease-out}
+@keyframes slide{from{transform:translateX(24px);opacity:0}to{transform:none;opacity:1}}
+.ph{background:var(--red);color:#fff;padding:12px 14px;display:flex;align-items:center;gap:12px;flex:none}
+.ph .ttl{flex:1;min-width:0}
+.ph :focus-visible{outline-color:#fff}
+.ph h2{font-weight:700;font-size:20px;line-height:1.15;display:flex;align-items:center;gap:8px}
+.ph h2 em{font-style:normal;font-size:11px;background:#fff;color:#222;border-radius:4px;padding:0 5px}
+.ph p{margin:2px 0 0;font-size:13px;color:#ffe3e1}
+.xbtn{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;display:grid;place-items:center}
+.xbtn.plain{border-color:transparent}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--line);flex:none}
+.tabs[hidden]{display:none}
+.tab{min-height:48px;border:0;border-bottom:3px solid transparent;background:#fff;color:var(--mut);font-weight:700;font-size:14px;padding:6px 2px}
+.tab[aria-selected="true"]{border-bottom-color:var(--red);color:var(--red-d)}
+.pbody{flex:1;overflow-y:auto;padding:18px 18px 28px}
+.pbody.chatmode{padding:0;overflow:hidden;display:flex;flex-direction:column}
+
+/* felles */
+.row-sb{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.phase{margin:0;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--red-d)}
+.lnk{background:transparent;border:0;color:var(--mut);font-size:13px;text-decoration:underline;min-height:44px;padding:0 4px}
+.prog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:16px}
+.prog span{height:5px;border-radius:4px;background:#e6e6e6}.prog span.on{background:var(--red)}
+.h3{font-size:22px;font-weight:700;margin:0 0 4px;line-height:1.2}
+.h3s{font-size:20px;font-weight:700;margin:0 0 4px}
+.sub{margin:0 0 14px;color:var(--mut);font-size:15px}
+.stack{display:grid;gap:8px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sect{border-top:1px solid #e9e9e9;padding-top:18px;margin-top:22px}
+.btn{border:0;border-radius:999px;font-weight:700;min-height:48px;padding:0 18px;width:100%}
+.btn.red{background:var(--red);color:#fff}.btn.red:focus-visible{outline-color:#111}
+.btn.dark{background:#2b2b2e;color:#fff}.btn.dark:focus-visible{outline-color:var(--red)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid #bdbdbd;min-height:46px}
+.btn.auto{width:auto}
+.opt{text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:14px;min-height:92px;display:flex;flex-direction:column;gap:4px}
+.opt:hover{border-color:#a9a9a9}.opt.sel{border-color:var(--red)}
+.opt .b{font-weight:700}.opt .s{font-size:13px;color:var(--mut)}
+.badge{align-self:flex-start;margin-top:auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+.badge.ok{background:var(--greenbg);color:var(--green)}.badge.no{background:#eaeaea;color:#454548}
+.warn,.cause{background:var(--warnbg);color:var(--warn);border-radius:8px;padding:10px 12px;margin-bottom:14px;font-size:14px}
+.note{background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px;margin:12px 0}
+.okbox{background:var(--greenbg);color:var(--green);border-radius:8px;padding:12px 14px;font-size:14px}
+.okbox button{background:transparent;border:0;padding:0;color:var(--green);text-decoration:underline;font-weight:700;font-size:14px;min-height:32px}
+.case-dark{margin-top:18px;background:#2b2b2e;color:#fff;border-radius:10px;padding:14px 16px}
+.case-dark p{margin:0}.case-dark .k{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffb3ad;margin-bottom:6px}
+.back{margin-top:14px;background:transparent;border:0;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:6px;padding:0}
+.lenalink{margin:16px 0 0;text-align:center}
+.lenalink button{background:none;border:0;color:var(--red-d);font-weight:700;min-height:44px;font-size:15px;padding:0 8px}
+.lenalink button:hover{text-decoration:underline}
+
+/* Lena */
+.lena-row{display:flex;gap:10px;align-items:flex-start;margin-bottom:16px}
+.lena-av{width:36px;height:36px;flex:none;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:700;font-size:16px;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--red)}
+.lena-bub{background:#efefef;border-radius:4px 16px 16px 16px;padding:10px 14px;max-width:calc(100% - 46px);font-size:15px}
+.lena-bub p{margin:0}.lena-bub p+p{margin-top:8px}
+.lena-name{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mut);margin-bottom:2px}
+.lena-name em{font-style:normal;font-size:10px;background:#fff;border:1px solid #bdbdbd;border-radius:4px;padding:0 4px}
+.src{font-size:12px;color:var(--mut)}
+.chatlog{flex:1;overflow-y:auto;padding:16px 16px 4px}
+.chatlog:focus{outline:none}
+.msg{display:flex;flex-direction:column;margin-bottom:12px}
+.msg.user{align-items:flex-end}
+.ubub{background:var(--red);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;max-width:85%;font-size:15px;overflow-wrap:anywhere}
+.msg .lena-row{margin-bottom:6px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px 46px}
+.chip{border:1px solid #a9a9a9;background:#fff;border-radius:999px;min-height:44px;padding:0 14px;font-size:14px;font-weight:500}
+.chip:hover{border-color:#111}
+.chip.act{border-color:var(--red);color:var(--red-d);font-weight:700}
+.typing{display:inline-flex;gap:4px;padding:6px 2px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#7c7c80;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.ctxbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 16px;background:var(--soft);border-bottom:1px solid var(--line);font-size:12px}
+.ctxbar[hidden]{display:none}
+.ctxbar b{color:var(--mut)}
+.ctxbar span.t{background:#fff;border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;flex:none}
+.chips .chip{white-space:nowrap}
+.composer{display:flex;gap:8px;padding:8px 16px;flex:none;border-top:1px solid var(--line)}
+.composer input{flex:1;min-width:0;font:inherit;min-height:46px;border:1px solid #a9a9a9;border-radius:8px;padding:0 12px}
+.composer button{width:48px;min-height:46px;border:0;border-radius:8px;background:var(--red);color:#fff;display:grid;place-items:center}
+.fine{margin:0;padding:0 16px 10px;font-size:11px;color:var(--mut);flex:none}
+
+/* video, symptom, dyse */
+.vid{aspect-ratio:16/9;background:#222;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;padding:12px;text-align:center;margin-bottom:10px;position:relative;overflow:hidden}
+.vplay{width:56px;height:56px;border-radius:50%;background:var(--red);color:#fff;border:0;display:grid;place-items:center}
+.vplay:focus-visible{outline-color:#fff}
+.vt{font-weight:700;font-size:14px}.vs{font-size:12px;color:#d9d7d4}
+.vbar{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(255,255,255,.25)}
+.vbar i{display:block;height:100%;background:var(--red);animation:prog 12s linear forwards}
+@keyframes prog{from{width:0}to{width:100%}}
+details.tx{margin:0 0 16px;font-size:14px}
+details.tx summary{cursor:pointer;min-height:32px;font-weight:700;color:var(--mut)}
+.symopt{text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:8px 8px 12px;display:flex;flex-direction:column;gap:6px}
+.symopt.sel{border-color:var(--red)}
+.symopt .b{font-weight:700;font-size:15px;padding:0 4px}.symopt .s{font-size:13px;color:var(--mut);padding:0 4px}
+.dyseopt{text-align:left;background:#fff;border:2px solid var(--line);border-radius:10px;padding:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;width:100%}
+.dyseopt:hover{border-color:var(--red)}
+.nozzle{flex:none;background:#fbfaf7;border:1px solid #e6e6e6;border-radius:8px;padding:8px 10px;display:flex;gap:10px}
+.nozzle .col{display:flex;flex-direction:column;align-items:center;gap:3px}
+.nozzle .bs{display:flex;gap:2px;height:30px;align-items:flex-start}
+.nozzle .bs i{display:block;width:3px;height:18px}
+.nozzle .lab{font-size:10px;font-weight:700;color:var(--mut)}
+
+/* vedlikehold / blekk */
+.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+label.f{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px;margin-top:12px}
+label.f input,.adm input,.adm textarea,.adm select{font:inherit;font-weight:400;min-height:46px;border:1px solid #a9a9a9;border-radius:8px;padding:8px 12px;width:100%;color:var(--ink);background:#fff}
+.cells{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.cell{min-height:44px;border-radius:8px;border:2px solid var(--line);background:var(--soft);font-size:11px;font-weight:700;padding:2px;color:var(--mut)}
+.cell[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.cell.now{border-color:#111}
+.radios{display:flex;gap:8px}
+.radios button{flex:1;min-height:44px;border-radius:999px;border:2px solid #bdbdbd;background:#fff;font-weight:700}
+.radios button[aria-checked="true"]{background:#2b2b2e;border-color:#2b2b2e;color:#fff}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:14px;min-height:44px;padding:6px 0}
+.consent input{width:24px;height:24px;flex:none;margin:0;accent-color:var(--red)}
+.smsprev{background:#e9eef7;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:13px;max-width:320px}
+.smsprev b{display:block;margin-bottom:2px}
+.chk{width:100%;display:flex;align-items:center;gap:12px;text-align:left;min-height:48px;background:transparent;border:0;border-bottom:1px solid #ececec;padding:6px 0;font-size:15px}
+.chk .bx{width:24px;height:24px;flex:none;border-radius:6px;border:2px solid #222;display:grid;place-items:center;color:#fff;background:#fff}
+.chk[aria-pressed="true"] .bx{background:var(--red);border-color:var(--red)}
+.chk[aria-pressed="true"] .tx2{text-decoration:line-through;color:var(--mut)}
+.agegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pill{min-height:46px;border-radius:8px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:14px;padding:6px}
+.pill[aria-pressed="true"]{background:#2b2b2e;border-color:#2b2b2e;color:#fff}
+.istep{width:100%;display:flex;align-items:flex-start;gap:12px;text-align:left;background:transparent;border:0;border-bottom:1px solid #ececec;padding:10px 0;min-height:50px}
+.istep .dot{width:28px;height:28px;flex:none;border-radius:50%;background:#e6e6e6;display:grid;place-items:center;font-weight:700;font-size:12px}
+.istep[aria-pressed="true"] .dot{background:var(--red);color:#fff}
+.istep[aria-pressed="true"] .ttl{text-decoration:line-through}
+.istep .ttl{font-weight:700;font-size:15px;display:block}.istep .d{font-size:13px;color:var(--mut);display:block}
+.ibar{height:6px;background:#e6e6e6;border-radius:5px;margin:10px 0 6px;overflow:hidden}.ibar i{display:block;height:100%;background:var(--red)}
+.inkcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;gap:12px;align-items:center;margin-top:16px}
+.inkbars{display:flex;gap:3px;flex:none}.inkbars span{width:14px;height:40px;border-radius:3px;display:flex;align-items:flex-end;justify-content:center;font-size:9px;font-weight:700;color:#fff;padding-bottom:2px}
+
+/* PDF-ark */
+.sheet{background:#fff;border:1px solid #bdbdbd;border-radius:6px;padding:14px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.08);color:#111;margin-top:6px}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid var(--red);padding-bottom:8px;margin-bottom:10px;gap:8px;flex-wrap:wrap}
+.sheet-h b{font-family:'Brush Script MT','Segoe Script',cursive;font-style:italic;font-weight:400;font-size:22px;color:#111}.sheet-h b span{color:var(--red)}
+.sheet table{width:100%;border-collapse:collapse}.sheet td{padding:3px 0;vertical-align:top}.sheet td:first-child{color:#555;width:36%}
+.sheet h4{font-size:13px;margin:12px 0 4px}.sheet ol{margin:0;padding-left:18px}.sheet p{margin:0}
+#printArea{display:none}
+@media print{body>*:not(#printArea){display:none!important}#printArea{display:block!important;padding:24px}}
+
+/* admin */
+#adminwrap{align-items:center;justify-content:center;padding:16px}
+.adm{position:relative;background:#fff;width:100%;max-width:920px;max-height:calc(100vh - 32px);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.adm-h{background:#222;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.adm-h .xbtn{border-color:rgba(255,255,255,.5)}.adm-h :focus-visible{outline-color:#fff}
+.adm-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);padding:0 12px;flex-wrap:wrap}
+.adm-tabs button{background:#fff;border:0;border-bottom:3px solid transparent;min-height:48px;padding:0 14px;font-weight:700;color:var(--mut)}
+.adm-tabs button[aria-selected="true"]{border-bottom-color:var(--red);color:var(--red-d)}
+.adm-b{padding:18px;overflow:auto}
+.adm table.t{width:100%;border-collapse:collapse;font-size:14px}
+.adm table.t th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:6px 8px;border-bottom:2px solid #222}
+.adm table.t td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.adm .new{background:var(--red);color:#fff;font-size:11px;font-weight:700;border-radius:4px;padding:1px 6px;margin-left:6px}
+.adm .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.adm label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px;margin-top:12px}
+@media (max-width:640px){.adm .two{grid-template-columns:1fr}.topred .soc{display:none}.hrow{gap:12px}}
+
+/* ===== versjon 3 ===== */
+.q{margin:14px 0 8px;font-weight:700;font-size:15px}
+.pills3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+details.how{border:2px solid var(--line);border-radius:10px;margin:0 0 14px;background:#fff}
+details.how>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;padding:0 14px;font-weight:700;color:var(--red-d);list-style:none}
+details.how>summary::-webkit-details-marker{display:none}
+details.how>summary::before{content:'+';display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--warnbg);color:var(--red-d);font-weight:700;flex:none}
+details.how[open]>summary::before{content:'–'}
+.howb{padding:0 14px 14px;display:grid;gap:12px}
+.howcol{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px}
+.howcol .hh{margin:0 0 6px;font-weight:700;display:flex;align-items:center;gap:8px}
+.howcol ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.howcol p{margin:4px 0 0}
+.fine2{margin:0;font-size:12px;color:var(--mut)}
+.pause{background:#FFF7E0;border:2px solid #E9C46A;border-radius:12px;padding:14px;margin:0 0 14px}
+.pause b{font-size:17px;display:block;margin-bottom:4px}
+.pause p{margin:0 0 10px;font-size:14px}
+.minibar{display:flex;gap:3px;margin:0 0 10px}.minibar i{flex:1;height:4px;border-radius:3px;background:#e6e6e6}.minibar i.on{background:var(--red)}
+.warn.big{display:grid;gap:10px;background:#FFF4D6;color:#5c4400;border:2px solid #E9C46A;font-size:15px}
+.need{margin:0 0 4px;padding-left:20px;display:grid;gap:3px;font-size:15px}
+.isteps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:12px}
+.isteps li{display:flex;gap:12px;align-items:center;background:var(--soft);border-radius:10px;padding:10px}
+.isteps li b{display:block;font-size:15px}.isteps li p{margin:2px 0 0;font-size:14px;color:#3d3d40}
+.isteps svg{flex:none}
+#phonewrap,#prodwrap{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:16px}
+#phonewrap[hidden],#prodwrap[hidden]{display:none}
+.phbox,.prodbox{position:relative;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;width:100%}
+.phbox{max-width:780px;padding:20px;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:flex-start}
+.phctl{flex:1 1 260px;max-width:360px;display:grid;gap:10px;align-content:start}
+.phctl h2{font-size:22px}.phctl p{margin:0;font-size:14px;color:#3d3d40}
+.phone{width:300px;max-width:100%;height:610px;border-radius:44px;background:#141414;padding:10px;flex:none;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.scr{position:relative;width:100%;height:100%;border-radius:35px;overflow:hidden;display:flex;flex-direction:column;background:#fff;font-size:14px}
+.sbar{height:34px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:0 22px;font-size:12px;font-weight:700}
+.home{background:linear-gradient(160deg,#3b5b7a,#9a6d7c 60%,#d9a38a)}
+.home .sbar{color:#fff}
+.hgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 8px;padding:18px 14px}
+.happ{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:#fff;background:none;border:0;padding:0;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.happ i{width:50px;height:50px;border-radius:13px;display:grid;place-items:center;font-style:normal;font-size:22px;background:rgba(255,255,255,.3)}
+.happ.ca i{background:var(--red);box-shadow:0 0 0 3px #fff}
+.hhint{margin:auto 14px 18px;background:rgba(255,255,255,.92);border-radius:12px;padding:10px 12px;font-size:12px;color:#222}
+.splash{background:var(--red);color:#fff;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:18px}
+.apph{background:var(--red);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:4px 14px 10px;flex:none}
+.apph b{font-size:17px}.apph button{background:transparent;border:0;color:#fff;width:40px;height:40px;font-size:20px}
+.appb{flex:1;overflow:auto;padding:14px}
+.appb h3{font-size:17px;margin:0 0 6px}
+.appcard{background:var(--soft);border-radius:12px;padding:12px;margin-bottom:10px}
+.appcard ol{margin:6px 0 0;padding-left:18px;display:grid;gap:3px}
+.big{font-size:22px;font-weight:700;color:var(--red-d)}
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#fff;padding-bottom:10px}
+.tabbar button{background:none;border:0;min-height:52px;font-size:11px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.tabbar button[aria-current="true"]{color:var(--red-d)}
+.tabbar span{font-size:18px}
+.lock{background:linear-gradient(170deg,#1b2a3a,#4a3550);color:#fff;align-items:center}
+.lock .clk{font-size:64px;font-weight:300;margin-top:30px;line-height:1}
+.lock .dt{font-size:14px;margin-bottom:24px}
+.notif{width:calc(100% - 24px);text-align:left;background:rgba(255,255,255,.92);color:#222;border:0;border-radius:18px;padding:10px 12px;display:flex;gap:10px;animation:drop .5s ease-out}
+.notif i{width:36px;height:36px;border-radius:9px;background:var(--red);display:grid;place-items:center;font-style:normal;color:#fff;flex:none}
+.notif small{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+@keyframes drop{from{transform:translateY(-40px);opacity:0}to{transform:none;opacity:1}}
+.sheet2{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);padding:16px;display:grid;gap:10px;z-index:2}
+.sheet2 h3{font-size:17px;margin:0}
+.cells.app{grid-template-columns:repeat(4,minmax(0,1fr))}
+.prodbox{max-width:560px}
+.prodb{padding:18px}
+.prodimg{height:150px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px}
+.prodimg span{width:34px;height:70px;border-radius:6px 6px 4px 4px}
+.dz{border:2px dashed #a9a9a9;border-radius:12px;padding:18px;display:grid;gap:12px;background:var(--soft)}
+.dz p{margin:0}
+.upl{display:grid;gap:6px;margin:12px 0}
+.upl p{margin:0;font-size:14px}
+.dstep{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:start;border-bottom:1px solid var(--line);padding:10px 0}
+.dstep .n{width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.dstep .ctl{display:flex;flex-direction:column;gap:4px}
+.dstep .ctl button{min-width:44px;min-height:36px;border:1px solid #bdbdbd;background:#fff;border-radius:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;border-radius:999px;padding:10px 18px;z-index:60;font-size:14px;max-width:calc(100% - 32px)}
+@media (max-width:420px){.phone{height:560px}.hgrid{gap:12px 4px}}
+</style>
+</head>
+<body>
+
+<div class="ribbon">
+  <span>Prototype 3 · IS-219 Gruppe 5 · Printerhjelp med Lena som tillegg til CreativeArt.no</span>
+  <button data-act="qr">Simuler QR-skanning på printeren</button>
+  <button data-act="phoneOpen">Vedlikeholdsappen på mobil</button>
+  <button data-act="adminOpen">Renate-visning (demo)</button>
+</div>
+
+<div class="topred">
+  <div class="soc"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="YouTube">▶</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="TikTok">♪</a><a href="#" aria-label="Snapchat">☺</a></div>
+  <p>PLANLEGG DINE JULEPROSJEKTER! 🎄 NB: Husk ekstra leveringstid på klær og tekstiltrykk.</p>
+</div>
+
+<header class="site">
+  <div class="wrap hrow">
+    <a href="#" class="logo" aria-label="CreativeArt, til forsiden">
+      <svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="20" fill="none" stroke="#111" stroke-width="5" stroke-dasharray="100 26" transform="rotate(-40 23 23)"/><circle cx="23" cy="23" r="9" fill="var(--red)"/></svg>
+      <b>Creative<i>Art</i></b>
+    </a>
+    <form class="search" role="search" onsubmit="return false"><label class="sr" for="q">Søk</label><input id="q" type="search" placeholder="Søk"><button aria-label="Søk"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></form>
+    <div class="icons">
+      <button class="ibtn" aria-label="Konto"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></button>
+      <button class="ibtn" id="cartbtn" aria-label="Handlekurv, 0 varer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg><span class="cartn" id="cartn">0</span></button>
+    </div>
+  </div>
+  <nav class="wrap main" aria-label="Hovedmeny" id="mainnav"></nav>
+</header>
+
+<main class="wrap shop">
+  <p class="crumb"><a href="#">Hjem</a> / Julevarer</p>
+  <h1 class="title">Julevarer 🎄</h1>
+  <p style="margin:0;max-width:640px;color:#3d3d40">Gjør julen personlig med glitter, gull og rødt! Perfekt til <strong>julegaver og julemarkedet</strong>.</p>
+
+  <div class="infostrip">
+    <div class="l">
+      <span class="circ"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></span>
+      <p style="margin:0;font-size:15px"><strong>Stripete eller feil farger på printen?</strong> <span style="color:#3d3d40">Fiks det selv med Printerhjelp. Lena hjelper deg, og Renate er der hvis du står fast.</span></p>
+    </div>
+    <button class="btn red auto" data-act="openHelp">Åpne Printerhjelp</button>
+  </div>
+
+  <div class="toolbar">
+    <button class="tbtn">Filter</button>
+    <div style="display:flex;gap:12px;align-items:center"><span style="font-size:14px;color:var(--mut)">36 produkter</span><button class="tbtn">Sorter: Utvalgte</button></div>
+  </div>
+  <div class="pgrid" id="pgrid"></div>
+</main>
+
+<footer class="site">
+  <div class="wrap news">
+    <p class="tt">Registrer deg på vårt nyhetsbrev for å motta tips, triks, kampanjer og tilbud rett til din innboks! ❤️</p>
+    <form onsubmit="return false"><label class="sr" for="nl">E-postadresse</label><input id="nl" type="email" placeholder="Epost adresse"><button class="go">Jeg er klar</button></form>
+  </div>
+  <a href="#" class="totop">Til toppen ⌃</a>
+  <div class="fbot"><div class="wrap in">
+    <span style="font-weight:600">CreativeArt.no · Tusen takk for at du besøkte oss!</span>
+    <nav aria-label="Bunnmeny"><a href="#">Søk</a><a href="#">Gavekort</a><a href="#">Kontakt oss</a><button class="flink" data-act="openHelp">Printerhjelp</button><a href="#">Fraktbetingelser</a><a href="#">Kjøpsbetingelser</a><a href="#">Personvernerklæring</a></nav>
+  </div></div>
+</footer>
+
+<div class="teaser" id="teaser" hidden role="status">
+  <button class="open" data-act="openLena"><span class="lena-av" aria-hidden="true">L</span><span style="font-size:14px"><b>Hei, jeg er Lena!</b><br>Stripete eller feil farger på printen? Jeg hjelper deg.</span></button>
+  <button class="x" data-act="dismissTeaser" aria-label="Lukk melding fra Lena">×</button>
+</div>
+<button class="fab" id="fab" data-act="openHelp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>Printerhjelp</button>
+
+<div id="panelwrap" hidden>
+  <button class="scrim" data-act="closeHelp" aria-label="Lukk Printerhjelp" tabindex="-1"></button>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="ptitle">
+    <div class="ph" id="ph"></div>
+    <div class="tabs" role="tablist" aria-label="Printerhjelp" id="tabs"></div>
+    <div class="pbody" id="pbody" tabindex="-1"></div>
+  </div>
+</div>
+
+<div id="adminwrap" hidden>
+  <button class="scrim" data-act="adminClose" aria-label="Lukk Renate-visning" tabindex="-1"></button>
+  <div class="adm" role="dialog" aria-modal="true" aria-labelledby="atitle" id="adm"></div>
+</div>
+<div id="printArea" aria-hidden="true"></div>
+<div id="phonewrap" hidden><button class="scrim" data-act="phoneClose" aria-label="Lukk" tabindex="-1"></button><div class="phbox" role="dialog" aria-modal="true" aria-labelledby="phtitle" id="phbox"></div></div>
+<div id="prodwrap" hidden><button class="scrim" data-act="prodClose" aria-label="Lukk" tabindex="-1"></button><div class="prodbox" role="dialog" aria-modal="true" aria-labelledby="prodtitle" id="prodbox"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ================= DATA ================= */
+var JULEMARKED='2026-11-21';
+var INK=['#00A3D9','#D6187F','#F2C200','#1d1c20'], INKL=['C','M','Y','K'];
+var MODELS=[
+ {id:'ecotank',name:'Epson EcoTank',sub:'Konvertert sublimeringsprinter',sup:true,badge:'Renate gir support'},
+ {id:'workforce',name:'Epson WorkForce',sub:'Konvertert',sup:false,badge:'Support hos forhandler'},
+ {id:'sawgrass',name:'Sawgrass',sub:'SG500 / SG1000',sup:false,badge:'Support hos forhandler'},
+ {id:'ukjent',name:'Vet ikke',sub:'Vi hjelper deg å finne den',sup:true,badge:''}
+];
+var BASE={c1:'#B0120A',c2:'#F6C9CF',c3:'#1d1c20',fade:1,stripeOp:0,yellowOp:0,blank:0};
+function sy(o){var r={};for(var k in BASE)r[k]=BASE[k];for(var j in o)r[j]=o[j];return r}
+var CLEAN=[
+ {title:'Ta en dysesjekk',text:'Print en dysesjekk og se på linjene. Er alle linjene hele, er dysene åpne. Mangler det biter, er noen dyser tette.',media:'Video 0:45 · Slik printer du en dysesjekk',why:'En dysesjekk (et lite testmønster printeren lager selv) viser hvilke farger som er tette.',how:'dysesjekk'},
+ {title:'Kjør én hoderens, og ta ny dysesjekk',text:'Kjør én hoderens og ta en ny dysesjekk. Fortsatt hull? Kjør én hoderens til. Ikke mer enn to på rad.',media:'Video 0:40 · Hoderens',why:'Hoderens (en skylling av dysene) løsner blekk som har tørket fast. Flere enn to rens på rad bruker bare opp blekk.',how:'hoderens'},
+ {title:'Kjør én dyprens',text:'Hjelper ikke to vanlige rens, kjører du én dyprens. Den heter ofte «Kraftig rengjøring» i menyen.',media:'Video 0:50 · Dyprens',why:'Dyprens er en kraftigere skylling som bruker mer blekk. Den løsner blekk som sitter hardere fast. Kjør den bare én gang.',how:'dyprens'},
+ {title:'Vent et døgn',text:'La printeren stå påslått i ro i 24 timer før du gjør noe mer.',media:'',why:'Blekket trenger tid til å løse opp det som sitter fast. Venter du, sparer du både blekk og papir.',pause:true},
+ {title:'Print hele ark med rene farger',text:'Print ett helt A4-ark i hver farge: cyan (blå), magenta (rosa), gul og sort. Det skyller blekket gjennom alle dysene.',media:'Bilde · De fire fargearkene',why:'Et helt ark med én farge trekker mye blekk gjennom dysene og fjerner de siste restene.',how:'testark'},
+ {title:'Ta en ny dysesjekk',text:'Er alle linjene hele, er du ferdig. Er det fortsatt hull, tar Renate over herfra.',media:'Bilde · Dysesjekk før og etter',why:'Den siste dysesjekken viser om rengjøringen har virket.',how:'dysesjekk'}
+];
+function cl(){return CLEAN.map(function(x){var o={};for(var k in x)o[k]=x[k];return o})}
+var HOW={
+ dysesjekk:{p:['Legg et vanlig A4-ark i printeren.','Trykk på hjem-knappen (⌂) på printeren.','Velg «Vedlikehold» og så «Dysekontroll».','Trykk «Start». Printeren skriver ut et lite rutemønster.'],w:'Start › Innstillinger › Skrivere › Epson › Utskriftsinnstillinger › Vedlikehold › Dysekontroll.',m:'Systeminnstillinger › Skrivere › Epson › Valg og forsyninger › Verktøy › Åpne skriververktøy › Dysekontroll.'},
+ hoderens:{p:['Trykk på hjem-knappen (⌂).','Velg «Vedlikehold» og så «Hoderens».','Trykk «Start» og vent til lampen slutter å blinke (ca. 2 minutter).','Ta en ny dysesjekk.'],w:'Utskriftsinnstillinger › Vedlikehold › Hoderens.',m:'Skriververktøy › Hoderens.'},
+ dyprens:{p:['Trykk på hjem-knappen (⌂).','Velg «Vedlikehold» og så «Kraftig rengjøring».','Les advarselen og trykk «Start». Det tar noen minutter.','Ikke slå av printeren mens den holder på.'],w:'Utskriftsinnstillinger › Vedlikehold › Kraftig rengjøring.',m:'Skriververktøy › Kraftig rengjøring.'},
+ testark:{p:['Trykk «Last ned fargeark» i steget over (plassholder).','Print arkene på vanlig papir, ett om gangen.','Se at hver farge er jevn og uten striper.'],w:'Åpne PDF-en og velg Skriv ut › Epson › Høy kvalitet.',m:'Åpne PDF-en i Forhåndsvisning › Arkiv › Skriv ut › Epson.'},
+ vedl:{p:['Trykk på hjem-knappen (⌂).','Velg «Vedlikehold» og så «Dysekontroll». Dette er vedlikeholdsutskriften.','Se på mønsteret: hele linjer betyr at alt er i orden.'],w:'Utskriftsinnstillinger › Vedlikehold › Dysekontroll.',m:'Skriververktøy › Dysekontroll.'},
+ pute:{p:['Slå av printeren og trekk ut strømledningen.','Legg papir under. Den gamle puten er full av blekk.','Skru løs dekselet bak og ta ut den gamle puten (se videoen).','Sett inn den nye puten og skru dekselet på igjen.'],w:'',m:''}
+};
+var SYMPTOMS=[
+ sy({id:'striper',name:'Striper',hint:'Lyse linjer på tvers',stripeOp:1,
+  dyseIntro:'Striper kommer ofte av at noen dyser (de bittesmå hullene blekket kommer ut av) har tettet seg. En dysesjekk er et lite testmønster printeren lager selv, og viser oss hva som skjer inne i printeren.',
+  cause:'Tette dyser. Det skjer ofte når printeren har stått ubrukt i mer enn 14 dager.',
+  steps:cl()}),
+ sy({id:'gul',name:'Gul skygge',hint:'Gult slør etter pressing',yellowOp:.42,
+  dyseIntro:'Gul skygge henger ofte sammen med gammelt blekk eller litt for mye varme. En dysesjekk, et lite testmønster printeren lager selv, hjelper oss å utelukke tette dyser.',
+  cause:'Ofte gammelt blekk (eldre enn 12–18 måneder), eller for høy varme eller tid på pressen.',
+  steps:[
+   {title:'Kontroller tid og temperatur',text:'Bruk innstillingen for ditt emne. Krus: [TEMP] °C i [TID] sekunder.',media:'Video 0:35 · Riktig innstilling på pressen',why:'For høy varme eller for lang tid kan «steke» fargene, og da blir de gule.'},
+   {title:'Sjekk når blekket ble fylt',text:'Blekket holder 12–18 måneder. Er det eldre, se fanen Blekkbytte.',media:'Bilde · Hvor du finner blekkdatoen',why:'Gammelt blekk endrer farge når det varmes opp, og det gir ofte et gult slør.'},
+   {title:'Bytt beskyttelsespapir',text:'Gammelt beskyttelsespapir kan gi gulning. Bruk nytt ark for hver pressing.',media:'Bilde · Beskyttelsespapir',why:'Papiret ligger mellom emnet og pressen. Er det brukt flere ganger, kan det smitte over.'}]}),
+ sy({id:'farger',name:'Feil farger',hint:'Stemmer ikke med skjermen',c1:'#2E8B57',c2:'#B9D7F0',c3:'#7A3FA0',
+  dyseIntro:'Feil farger kan komme av at en farge mangler eller står i feil kammer. En dysesjekk, et lite testmønster printeren lager selv, viser oss farge for farge.',
+  cause:'Feil farge i feil kammer, eller feil fargeoppsett i Photoshop.',
+  steps:[
+   {title:'Sjekk at fargene står i riktig kammer',text:'Sammenlign fargen i slangene med merkingen: C, M, Y og K.',media:'Bilde · Merking av kamrene',why:'Hvert kammer har sin farge (C = cyan, M = magenta, Y = gul, K = sort). Står en farge i feil kammer, blir alt feil.'},
+   {title:'Sjekk fargeoppsettet i Photoshop',text:'Vi viser nøyaktig hvor du klikker, med skjermbilder.',media:'Video 1:10 · Photoshop-oppsett',why:'Photoshop kan se stort ut, men det er bare noen få valg som må stå riktig.'},
+   {title:'Print testarket med fargeskala',text:'Sammenlign med referansearket fra Creative Arts.',media:'Bilde · Referanseark',why:'Referansearket viser hvordan fargene skal se ut, så du slipper å gjette.'}]}),
+ sy({id:'bleke',name:'Bleke farger',hint:'Svakt og utvasket',fade:.38,
+  dyseIntro:'Bleke farger kommer ofte av små ting som er lette å rette. En dysesjekk, et lite testmønster printeren lager selv, viser om blekket kommer ut som det skal.',
+  cause:'Ofte printet på feil side av papiret, eller lav kvalitet valgt i utskriften.',
+  steps:[
+   {title:'Sjekk papirsiden',text:'Sublimeringspapiret har én lys, glatt side. Det er den som skal printes på.',media:'Bilde · Riktig side av papiret',why:'Printes det på baksiden, tar ikke papiret opp blekket riktig, og fargene blir svake.'},
+   {title:'Velg høy kvalitet',text:'I utskriftsvinduet: velg høy kvalitet og riktig papirtype.',media:'Video 0:40 · Utskriftsinnstillinger',why:'Lav kvalitet bruker mindre blekk, og det gir svakere farger.'},
+   {title:'Sjekk blekknivået',text:'Er noen tanker nesten tomme, fyll på før du printer igjen.',media:'Bilde · Blekknivå',why:'Er en tank nesten tom, mangler den fargen i trykket.'}]}),
+ sy({id:'blank',name:'Printer ingenting',hint:'Arket kommer ut blankt',blank:.9,
+  dyseIntro:'Når arket kommer ut blankt, er printeren ofte nesten helt tett, eller tankene er tomme. En dysesjekk, et lite testmønster printeren lager selv, viser hvor ille det er.',
+  cause:'Printeren har trolig stått lenge, og dysene er helt tette, eller tankene er tomme.',
+  steps:[{title:'Sjekk blekknivået i alle fire tankene',text:'Fyll på hvis noen er under streken. Er alle tankene fulle, går du videre til neste steg.',media:'Bilde · Blekknivå',why:'Er tankene tomme, kommer det selvsagt ingenting ut.'}].concat(cl())}),
+ sy({id:'pute',name:'Blekkputen er full',hint:'Printeren melder at puten er full',pad:true,
+  dyseIntro:'Blekkputen er en svamp inne i printeren som samler opp blekk fra rensene. Når den er full, stopper printeren.',
+  cause:'Blekkputen (svampen som samler opp blekk fra rensene) er full. Det skjer etter mange rens.',
+  steps:[
+   {title:'Bestill nytt blekkputesett',text:'Settet inneholder ny blekkpute, hansker og papir. Du finner det i butikken under Sublimering › Tilbehør.',media:'Bilde · Innholdet i blekkputesettet',why:'Med riktig sett slipper du å lete etter deler underveis.'},
+   {title:'Bytt blekkputen',text:'Slå av printeren og trekk ut strømmen. Følg videoen fra Renate, og ta det i ro og mak.',media:'Video 3:00 · Bytt blekkpute (Renate)',why:'Printeren må være strømløs mens du bytter puten.',how:'pute'},
+   {title:'Nullstill telleren sammen med Renate',text:'Printeren må få beskjed om at puten er ny. Det gjøres med et eget program, og Renate hjelper deg gjerne. Er du usikker på noe av dette, book en tid med henne.',media:'',why:'Uten nullstilling tror printeren fortsatt at puten er full.'}]})
+];
+var DYSE=[
+ {id:'hel',name:'Hele linjer',hint:'Dysene er åpne',miss:[[],[],[],[]]},
+ {id:'noen',name:'Noen hull',hint:'Enkelte linjer mangler',miss:[[2],[5,6],[],[3]]},
+ {id:'mange',name:'Mange hull',hint:'En farge mangler eller store hull',miss:[[1,2,5],[0,3,4,6],[0,1,2,3,4,5,6,7],[2,5]]}
+];
+var SEASON=['Dysesjekk uten hull','Blekket er yngre enn 12 måneder','Testark printet i alle farger','Pressen testet på et rest-emne','Nok papir, tape og beskyttelsesark','Blekkflaskene står unna direkte sollys','Varsel på mobilen er slått på'];
+var INKSTEPS=[
+ {title:'Bestill blekkbyttepakken',text:'Pakken har nytt blekk i fire farger, rensevæske, sprøyte og hansker. Vent med neste steg til pakken har kommet.'},
+ {title:'Tøm tankene',text:'Bruk sprøyten fra pakken, og legg papir under. Mangler du utstyret fra startpakken? Alt du trenger følger med blekkbyttepakken.'},
+ {title:'Skyll med rensevæske',text:'Rensevæsken følger med pakken, og kan også kjøpes separat i butikken. Bruk mengden Renate anbefaler for din modell.'},
+ {title:'Fyll riktig farge i riktig kammer',text:'Merk kamrene C, M, Y, K før du fyller.'},
+ {title:'Kjør hoderens og dysesjekk',text:'Gjenta til alle linjene er hele.'},
+ {title:'Print testark og logg blekkdato',text:'Da får du varsel når blekket nærmer seg 12 måneder.'}
+];
+var AGES=[
+ {id:'a',label:'Under 6 mnd',tone:'ok',title:'Blekket er ferskt',text:'Men alle må over på nytt blekk før jul, så planlegg byttet nå.'},
+ {id:'b',label:'6–12 mnd',tone:'warn',title:'Bytt før julemarkedet',text:'Ta byttet i god tid før sesongen.'},
+ {id:'c',label:'12–18 mnd',tone:'bad',title:'Nærmer seg grensen',text:'Gule skygger og feil farger kan dukke opp. Bytt så snart du kan.'},
+ {id:'d',label:'Over 18 / vet ikke',tone:'bad',title:'Bytt blekket nå',text:'Gammelt blekk gir gule striper og feil farger.'}
+];
+var TONES={ok:['#E3F1E6','#1f5130'],warn:['#FDECEE','#8A0B1F'],bad:['#F9DADA','#7d1f1f']};
+var PRODUCTS=[
+ {name:'Flexi Premium Glitter, Rød (30x50 cm)',price:'72,00 kr',stock:'6 på lager',sw:'#B0120A'},
+ {name:'Flexi Metallic, Gull (30x50 cm)',price:'51,00 kr',stock:'4 på lager',sw:'#C9A548'},
+ {name:'FlexiOne PU, Julegrønn (30x50 cm)',price:'51,00 kr',stock:'3 på lager',sw:'#1F5C38'},
+ {name:'Flexi Premium Glitter, Sølv (30x50 cm)',price:'72,00 kr',stock:'5 på lager',sw:'#C4C6C9'},
+ {name:'Flexi Puff 3D, Hvit (30x50 cm)',price:'81,00 kr',stock:'5 på lager',sw:'#F4F2EE'},
+ {name:'Flexi Refleks, Gull (30x50 cm)',price:'93,00 kr',stock:'5 på lager',sw:'#B8933A'},
+ {name:'Flexi Puff 3D, Rød (30x50 cm)',price:'81,00 kr',stock:'4 på lager',sw:'#C8102E'},
+ {name:'Flexi Premium Glitter, Grønn (30x50 cm)',price:'72,00 kr',stock:'2 på lager',sw:'#2E7D4F'}
+];
+var NAV=[['Nyheter',0,0],['Tilbake på lager',0,0],['Julevarer 🎄',1,0],['Forhåndsbestillinger',1,0],['Vinyl',1,0],['Sublimering',1,0],['Varmepresser',1,0],['Tilbehør',1,1],['Crazy corner (outlet)',1,0],['Sesongvarer',1,0]];
+function makeSlots(){var out=[],d=new Date(),tm=['18:00','19:00','18:30','18:00','19:30','12:00'];
+ while(out.length<6){d=new Date(d.getTime()+86400000);var w=d.getDay();if(w===0||w===6)continue;
+  out.push(d.toLocaleDateString('nb-NO',{weekday:'short',day:'numeric',month:'short'})+' · '+tm[out.length]);}
+ return out;}
+var SLOTS=makeSlots();
+var now=new Date();
+var CASE_NO='CA-'+String(now.getFullYear()).slice(2)+('0'+(now.getMonth()+1)).slice(-2)+'-'+(1000+Math.floor(Math.random()*8999));
+
+/* ================= STATE ================= */
+var S={open:false,tab:'feil',lenaOpen:false,step:'modell',model:null,symptom:null,dyse:null,idx:0,tried:[],generalOnly:false,fromQR:false,
+ slot:null,booked:false,pdfShown:false,play:null,
+ log:[true,true,false,true,true,true,false,true,true,true,true,false],
+ channel:'sms',consent:false,reminder:false,contact:'',
+ season:[true,false,false,false,true,false,false],age:null,ink:[false,false,false,false,false,false],inkAdded:false,
+ chat:[],typing:false,draft:'',lenaSig:null,answered:0,unanswered:0,kb:[],teaserDismissed:false,
+ bas:{b:null,v:null},how:{},tomorrow:false,bkPhone:'+47 400 00 214',bkWay:null,freq:14,plat:'ios',smsConsent:false,linkSent:false,notifOn:true,notifTime:'18:00'};
+var P={open:false,screen:'home',tab:'rutine',settings:false,t:null};
+var A={open:false,tab:'saker',sym:'striper',idx:0,msg:'',up:{stage:0},pubs:[]};
+var focusMode='keep',lastOpener=null;
+
+/* ================= HJELPERE ================= */
+var $=function(s,r){return (r||document).querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function assign(p){for(var k in p)S[k]=p[k]}
+function nav(p){assign(p);S.play=null;focusMode='heading';render()}
+function upd(p){assign(p);render()}
+function getModel(){return MODELS.filter(function(m){return m.id===S.model})[0]}
+function getSym(){return SYMPTOMS.filter(function(x){return x.id===S.symptom})[0]}
+function getDyse(){return DYSE.filter(function(x){return x.id===S.dyse})[0]}
+function stepsOf(){var s=getSym();return s?s.steps:[]}
+function curStep(){return stepsOf()[S.idx]||{title:'',text:'',media:'',why:''}}
+function unsupported(){var m=getModel();return !!m&&!m.sup&&!S.fromQR}
+function ageObj(){return AGES.filter(function(a){return a.id===S.age})[0]}
+function daysLeft(){var d=Math.ceil((new Date(JULEMARKED+'T00:00:00').getTime()-Date.now())/86400000);return d>0?d:0}
+function hasCtx(){return !!(S.model||S.symptom||S.age||S.tried.length)}
+function sigOf(){return [S.model,S.symptom,S.dyse,S.tried.length,S.age,S.booked].join('|')}
+var lena=function(t){return '<div class="lena-row"><span class="lena-av" aria-hidden="true">L</span><div class="lena-bub"><span class="lena-name">Lena <em>AI</em></span><p>'+t+'</p></div></div>'};
+var lenaLink='<p class="lenalink"><button data-act="openLena">Har du et eget spørsmål? Spør Lena →</button></p>';
+var PLAY='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+var PAUSE='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+function videoBox(key,title){var p=S.play===key;
+ return '<div class="vid"><button class="vplay" data-act="play" data-arg="'+key+'" data-fk="v-'+key+'" aria-label="'+(p?'Pause':'Spill av')+' video: '+esc(title)+'">'+(p?PAUSE:PLAY)+'</button><span class="vt">'+esc(title)+'</span><span class="vs">'+(p?'Spiller av … (prototype, ekte video kommer fra Renate)':'Bilde og kort video fra Renate · tekstversjon under')+'</span>'+(p?'<span class="vbar"><i></i></span>':'')+'</div>';}
+function nozzleHTML(d){var h='<div class="nozzle" aria-hidden="true">';
+ INK.forEach(function(c,ci){h+='<div class="col"><div class="bs">';for(var b=0;b<8;b++)h+='<i style="margin-top:'+((b%4)*4)+'px;background:'+(d.miss[ci].indexOf(b)>=0?'transparent':c)+'"></i>';h+='</div><span class="lab">'+INKL[ci]+'</span></div>'});
+ return h+'</div>';}
+
+function li(x){return '<li>'+x+'</li>'}
+function panelSvg(){return '<svg width="34" height="22" viewBox="0 0 34 22" aria-hidden="true"><rect x="1" y="1" width="32" height="20" rx="4" fill="#fff" stroke="#222" stroke-width="1.5"/><rect x="5" y="5" width="14" height="12" rx="2" fill="#cfe3f3"/><circle cx="26" cy="11" r="4" fill="#B0120A"/><path d="M24 11.5l2-2 2 2v2h-4z" fill="#fff"/></svg>'}
+function howBox(k){var o=HOW[k];if(!o)return '';
+ return '<details class="how" data-how="'+k+'"'+(S.how[k]?' open':'')+'><summary>Slik gjør du det</summary><div class="howb"><div class="howcol"><p class="hh">'+panelSvg()+'På printeren</p><ol>'+o.p.map(li).join('')+'</ol></div>'
+ +(o.w?'<div class="howcol"><p class="hh">Fra PC eller Mac</p><p><b>Windows:</b> '+o.w+'</p><p><b>Mac:</b> '+o.m+'</p></div>':'')
+ +'<p class="fine2">Menynavnene kan variere litt mellom modeller. Bilder og video fra Renate kommer her.</p></div></details>';}
+function toast(t){var e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(function(){e.hidden=true},3200)}
+function nextStepName(){return S.bas.b&&S.bas.v?'symptom':'grunn'}
+function fmtDate(d){return d.toLocaleDateString('nb-NO',{weekday:'long',day:'numeric',month:'long'})}
+/* ================= LENA: FEILSØKING ================= */
+function lenaFeilText(){
+ var m=getModel(),s=getSym(),st=S.step,n=S.tried.length,ag=ageObj();
+ if(st==='modell')return 'Hei, jeg er Lena! Jeg hjelper deg å finne ut hva som er galt med printen. Du trenger ikke kunne noe om printere, for jeg forklarer underveis. Først: hvilken printer har du?';
+ if(st==='finnModell')return 'Ingen fare, mange vet ikke modellnavnet utenat! Se etter klistremerket med QR-koden, eller navnet foran på printeren. Står det «EcoTank», er du på trygg grunn.';
+ if(st==='ustottet')return 'Takk for at du sa fra! '+esc(m.name)+' er en printer Renate og CreativeArt dessverre ikke gir support på. Ekspertisen vår ligger på Epson EcoTank. Det tryggeste er å kontakte stedet du kjøpte printeren. Jeg kan likevel vise generelle råd som ofte hjelper.';
+ if(st==='grunn')return (S.fromQR?'Du kom hit via QR-koden på printeren, så jeg har allerede funnet modellen: Epson EcoTank. ':'')+'Før vi ser på feilen: to raske spørsmål. Svarene hjelper meg å foreslå riktig løsning.';
+ if(st==='symptom'){var a;
+  if(S.fromQR)a='Takk! ';
+  else if(m&&m.id==='ecotank')a='Fint, EcoTank er printeren Renate kan best. ';
+  else if(m&&m.id==='ukjent')a='Jeg antar at det er en EcoTank. Si fra hvis det ikke stemmer. ';
+  else a='Jeg viser generelle råd, siden jeg ikke kan tilpasse dem til din printer. ';
+  return a+'Hva ser du på printen? Velg bildet som ligner mest. Det går helt fint å gjette.';}
+ if(st==='tip'){var t=(s.id==='striper'||s.id==='blank')?'Vi følger rekkefølgen Renate bruker selv, ett steg om gangen. Trykk «Slik gjør du det» hvis du er usikker på hvordan du gjør et steg.':'Dette hjelper oftest, så start her. Hjelper det ikke, går vi videre til neste steg.';
+  if(ag&&(ag.id==='c'||ag.id==='d')&&(s.id==='gul'||s.id==='farger'||s.id==='bleke'))t+=' Du sa at blekket ditt er '+ag.label.toLowerCase()+', og det kan være hovedårsaken.';
+  return t;}
+ if(st==='lost')return 'Så fint, du fikset det selv! Jeg har lagret hva som løste det, så Renate kan gjøre guiden enda bedre. Vil du få et varsel på mobilen, så det ikke skjer igjen?';
+ return '';
+}
+function viewFeil(){
+ var PHASE={modell:'1 · Printer',finnModell:'1 · Printer',ustottet:'1 · Printer',grunn:'1 · Printer',symptom:'2 · Problem',tip:'3 · Løsning',lost:'3 · Løst'};
+ var POS={modell:0,finnModell:0,ustottet:0,grunn:0,symptom:1,tip:2,lost:2};
+ var h='<div class="row-sb"><p class="phase">'+PHASE[S.step]+'</p>'+(S.step!=='modell'?'<button class="lnk" data-act="restart">Start på nytt</button>':'')+'</div>';
+ h+='<div class="prog" aria-hidden="true">';for(var i=0;i<3;i++)h+='<span'+(i<=POS[S.step]?' class="on"':'')+'></span>';h+='</div>';
+ h+=lena(lenaFeilText());
+ var m=getModel(),sym=getSym(),st=S.step;
+ if(st==='modell'){
+  h+='<h3 class="h3 focus-target" tabindex="-1">Hvilken printer har du?</h3><p class="sub">Modellen står på klistremerket med QR-koden på printeren.</p><div class="grid2">';
+  MODELS.forEach(function(x){h+='<button class="opt'+(S.model===x.id?' sel':'')+'" data-act="model" data-arg="'+x.id+'" data-fk="m-'+x.id+'"><span class="b">'+x.name+'</span><span class="s">'+x.sub+'</span>'+(x.badge?'<span class="badge '+(x.sup?'ok':'no')+'">'+x.badge+'</span>':'')+'</button>'});
+  h+='</div>';}
+ if(st==='finnModell'){
+  h+='<h3 class="h3 focus-target" tabindex="-1">Slik finner du printermodellen</h3>'
+  +'<svg viewBox="0 0 220 110" width="100%" role="img" aria-label="Tegning av printer med klistremerke og QR-kode foran" style="display:block;margin:10px 0;background:var(--soft);border-radius:12px"><rect x="30" y="34" width="160" height="52" rx="8" fill="#fff" stroke="#222" stroke-width="2"/><rect x="48" y="22" width="124" height="16" rx="4" fill="#fff" stroke="#222" stroke-width="2"/><rect x="48" y="60" width="124" height="6" rx="3" fill="#ddd"/><rect x="132" y="42" width="46" height="36" rx="3" fill="#fff" stroke="#B0120A" stroke-width="3"/><g fill="#222"><rect x="138" y="48" width="8" height="8"/><rect x="150" y="48" width="8" height="8"/><rect x="138" y="60" width="8" height="8"/><rect x="156" y="62" width="6" height="6"/><rect x="164" y="50" width="8" height="12"/></g><text x="40" y="52" font-size="9" font-family="sans-serif" font-weight="700" fill="#222">EPSON EcoTank</text></svg>'
+  +'<ol style="padding-left:20px;display:grid;gap:4px;margin:0 0 14px"><li>Se etter klistremerket med QR-koden på printeren.</li><li>Navnet står ofte foran, for eksempel «Epson EcoTank».</li><li>Fortsatt usikker? Fortsett uten, så antar Lena at det er en EcoTank.</li></ol>'
+  +'<div class="stack"><button class="btn red" data-act="modelGo" data-arg="ecotank">Det er en Epson EcoTank</button><button class="btn ghost" data-act="changeModel">Det er en annen printer</button><button class="btn ghost" data-act="modelGo" data-arg="ukjent">Fortsett uten modell</button></div>';}
+ if(st==='ustottet'){
+  h+='<h3 class="h3 focus-target" tabindex="-1">Support for '+esc(m.name)+'</h3>'
+  +'<div class="warn"><strong>Renate gir ikke support på denne printeren.</strong> Ta kontakt med stedet du kjøpte den, så får du riktig hjelp.</div>'
+  +'<div class="stack"><button class="btn dark" data-act="general">Vis generelle råd likevel</button><button class="btn ghost" data-act="changeModel">Jeg har egentlig en EcoTank</button></div>'
+  +'<p class="sub" style="margin-top:12px">Generelle råd er ikke tilpasset din modell, og vi kan ikke garantere at de passer.</p>';}
+ if(st==='grunn'){var b=S.bas.b,v=S.bas.v;
+  var pills=function(k,arr){return '<div class="pills3">'+arr.map(function(o){return '<button class="pill" data-act="bas" data-arg="'+k+'|'+o[0]+'" data-fk="bas-'+k+o[0]+'" aria-pressed="'+(S.bas[k]===o[0])+'">'+o[1]+'</button>'}).join('')+'</div>'};
+  h+='<h3 class="h3 focus-target" tabindex="-1">To raske spørsmål først</h3>'
+  +'<p class="q">1. Har du brukt printeren minst én gang de siste 14 dagene?</p>'+pills('b',[['ja','Ja'],['nei','Nei'],['vet','Vet ikke']])
+  +'<p class="q">2. Har du kjørt vedlikeholdsutskriften (testsiden) nylig?</p>'+pills('v',[['ja','Ja'],['nei','Nei'],['hva','Hva er det?']]);
+  if(v==='hva')h+='<div class="note"><strong>Vedlikeholdsutskriften</strong> er et lite testmønster (en dysesjekk) som du printer jevnlig. Den holder blekket i bevegelse, så dysene ikke tørker inn.</div>';
+  if(b&&v&&(b!=='ja'||v!=='ja'))h+='<div class="warn" style="margin-top:14px"><strong>Start med en vedlikeholdsutskrift.</strong> Når printeren har stått ubrukt, tørker blekket i dysene (de bittesmå hullene blekket kommer ut av). Ofte løser problemet seg når du printer en vedlikeholdsutskrift. Gjør det først, og se om feilen er borte.</div>'+howBox('vedl');
+  if(b&&v)h+='<div class="stack" style="margin-top:6px">'+((b!=='ja'||v!=='ja')?'<button class="btn red" data-act="solved0">Det løste seg</button><button class="btn dark" data-act="grunnGo">Feilen er der fortsatt</button>':'<button class="btn red" data-act="grunnGo">Gå videre til problemet</button>')+'</div>';}
+ if(st==='symptom'){
+  h+='<h3 class="h3 focus-target" tabindex="-1">Hva ser du på printen?</h3><p class="sub">Velg bildet som ligner mest.</p><div class="grid2">';
+  SYMPTOMS.forEach(function(x){h+='<button class="symopt'+(S.symptom===x.id?' sel':'')+'" data-act="symptom" data-arg="'+x.id+'" data-fk="s-'+x.id+'">'+symSvg(x)+'<span class="b">'+x.name+'</span><span class="s">'+x.hint+'</span></button>'});
+  h+='<button class="opt" style="border-style:dashed;justify-content:center;align-items:center;text-align:center;background:var(--soft)" data-act="lenaAsk"><span class="b">Noe annet?</span><span class="s">Spør Lena</span></button></div>';}
+ if(st==='tip'){var cs=curStep(),tot=stepsOf().length,key='g'+S.symptom+S.idx;
+  h+='<div class="cause"><strong>Sannsynlig årsak:</strong> '+esc(sym.cause)+'</div>'
+  +'<div class="minibar" aria-hidden="true">'+stepsOf().map(function(x,i){return '<i'+(i<=S.idx?' class="on"':'')+'></i>'}).join('')+'</div>'
+  +'<p style="margin:0 0 4px;font-size:13px;color:var(--mut)">Steg '+(S.idx+1)+' av '+tot+' · '+esc(sym.name)+'</p>'
+  +'<h3 class="h3 focus-target" tabindex="-1" style="margin-bottom:8px">'+esc(cs.title)+'</h3><p style="margin:0 0 14px;color:#3d3d40">'+esc(cs.text)+'</p>'
+  +(cs.pause?'<div class="pause"><b>⏸ Pause i 24 timer</b><p>'+esc(cs.why)+' Neste steg gjør du i morgen.</p><button class="btn ghost auto" data-act="remindTomorrow">'+(S.tomorrow?'✓ Du får varsel i morgen':'Minn meg på det i morgen')+'</button></div>':videoBox(key,cs.media)+howBox(cs.how)+'<details class="tx"><summary>Tekstversjon og forklaring</summary><p>'+esc(cs.text)+' '+esc(cs.why||'')+'</p></details>')
+  +(cs.pause?'<div class="stack"><button class="btn red" data-act="waitDone">Det har gått et døgn. Neste steg</button>':'<p style="margin:0 0 10px;font-weight:700">Løste det seg?</p><div class="stack">'
+  +'<button class="btn red" data-act="solved">Ja, det løste seg!</button>'
+  +'<button class="btn dark" data-act="notSolved">'+(S.idx<tot-1?'Nei, gå til neste steg':'Nei, det hjalp ikke')+'</button>')
+  +'<button class="btn ghost" data-act="toRenate">Jeg vil heller snakke med Renate</button></div>';}
+ if(st==='lost'){
+  h+='<div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start"><span class="circ" style="width:56px;height:56px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></span>'
+  +'<h3 class="h3 focus-target" tabindex="-1" style="font-size:26px">Printeren er klar!</h3><p style="margin:0;color:#3d3d40">Godt jobbet. Du fikset det selv. Løsningen er lagret, så Renate kan gjøre guiden bedre for neste kunde.</p>'
+  +'<button class="btn dark" data-act="goTab" data-arg="vedl">Få varsel på mobilen</button><button class="btn ghost" data-act="closeHelp">Tilbake til butikken</button></div>';}
+ if(['symptom','tip','finnModell','ustottet','grunn'].indexOf(st)>=0)h+='<button class="back" data-act="back"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Tilbake</button>';
+ if(['symptom','tip'].indexOf(st)>=0){var dy=getDyse();h+='<div class="case-dark"><p class="k">Saken din fylles ut automatisk</p><p style="font-size:14px">'+esc(m?m.name:'Printer ikke valgt')+' · '+esc(sym?sym.name:'problem ikke valgt')+' · '+esc(dy?dy.name:'dysesjekk ikke tatt')+' · '+S.tried.length+' steg prøvd</p></div>';}
+ if(['modell','symptom','tip'].indexOf(st)>=0)h+=lenaLink;
+ return h;
+}
+function symSvg(x){if(x.pad)return '<svg viewBox="0 0 160 110" width="100%" role="img" aria-label="Eksempel: printer med varsel om full blekkpute" style="display:block;border-radius:8px"><rect width="160" height="110" rx="8" fill="#F6EFE6"/><rect x="30" y="34" width="100" height="46" rx="7" fill="#fff" stroke="#222" stroke-width="2"/><rect x="42" y="26" width="76" height="12" rx="3" fill="#fff" stroke="#222" stroke-width="2"/><rect x="44" y="44" width="40" height="22" rx="3" fill="#cfe3f3"/><path d="M64 47l9 16H55z" fill="#B0120A"/><rect x="63.2" y="52" width="1.8" height="6" fill="#fff"/><rect x="63.2" y="59.5" width="1.8" height="1.8" fill="#fff"/><rect x="40" y="84" width="80" height="8" rx="3" fill="#7a3fa0" opacity=".55"/></svg>';return '<svg viewBox="0 0 160 110" width="100%" role="img" aria-label="Eksempel: '+esc(x.name)+'" style="display:block;border-radius:8px"><rect width="160" height="110" rx="8" fill="#F6EFE6"/><g opacity="'+x.fade+'"><circle cx="80" cy="48" r="34" fill="'+x.c2+'"/><path d="M80 72 C58 58 50 46 56 36 C62 26 76 28 80 38 C84 28 98 26 104 36 C110 46 102 58 80 72 Z" fill="'+x.c1+'"/><rect x="44" y="90" width="72" height="5" rx="2.5" fill="'+x.c3+'"/><rect x="56" y="99" width="48" height="4" rx="2" fill="'+x.c3+'" opacity=".5"/></g><g opacity="'+x.stripeOp+'" fill="#F6EFE6"><rect x="0" y="30" width="160" height="3"/><rect x="0" y="45" width="160" height="2"/><rect x="0" y="58" width="160" height="4"/><rect x="0" y="74" width="160" height="2"/></g><rect width="160" height="110" rx="8" fill="#E2BE2C" opacity="'+x.yellowOp+'"/><rect width="160" height="110" rx="8" fill="#F6EFE6" opacity="'+x.blank+'"/></svg>';}
+
+/* ================= SAK / PDF ================= */
+function caseData(){var m=getModel(),s=getSym(),d=getDyse();
+ return {no:CASE_NO,date:new Date().toLocaleDateString('nb-NO',{day:'numeric',month:'long',year:'numeric'}),
+ printer:m?m.name:'Ikke valgt',symptom:s?s.name:'Ikke valgt',dyse:d?d.name:'Ikke tatt',age:ageObj()?ageObj().label:'Ikke oppgitt',slot:S.slot||'Ikke valgt'};}
+function lenaSummary(){var m=getModel(),s=getSym(),d=getDyse(),n=S.tried.length;
+ return 'Kunden har '+(m?m.name:'ukjent printer')+' med «'+(s?s.name.toLowerCase():'ikke valgt problem')+'». Dysesjekk: '+(d?d.name.toLowerCase():'ikke tatt')+'. '+n+' steg prøvd'+(n?' uten at problemet ble løst':'')+'. I chatten med Lena er '+S.answered+' spørsmål besvart og '+S.unanswered+' ikke besvart'+(S.unanswered?', og dem bør Renate følge opp.':'.');}
+function pdfSheet(){var c=caseData();
+ var BL={ja:'Ja',nei:'Nei',vet:'Vet ikke',hva:'Visste ikke hva det er'};
+ var rows=[['Saksnummer',c.no],['Opprettet',c.date],['Kunde','[Navn fra kunderegisteret]'],['Printer',c.printer],['Brukt siste 14 dager',BL[S.bas.b]||'Ikke svart'],['Vedlikeholdsutskrift',BL[S.bas.v]||'Ikke svart'],['Problem',c.symptom],['Dysesjekk',c.dyse],['Blekkalder',c.age],['Booket tid',c.slot],['Kontakt',S.booked?(S.bkWay==='ring'?'Renate ringer ':'Renate sender melding til ')+S.bkPhone:'Ikke bekreftet']];
+ var h='<div class="sheet" id="pdfsheet"><div class="sheet-h"><b>Creative<span>Art</span></b><span>Saksoversikt · Printerhjelp</span></div><table>';
+ rows.forEach(function(r){h+='<tr><td>'+r[0]+'</td><td><strong>'+esc(r[1])+'</strong></td></tr>'});
+ h+='</table><h4>Steg prøvd</h4>';
+ h+=S.tried.length?'<ol>'+S.tried.map(function(t){return '<li>'+esc(t.title)+' – '+(t.ok===null?'gjort':t.ok?'løste problemet':'hjalp ikke')+'</li>'}).join('')+'</ol>':'<p>Ingen steg prøvd ennå.</p>';
+ return h+'<h4>Lena-oppsummering</h4><p>'+esc(lenaSummary())+'</p></div>';}
+
+/* ================= LENA: CHAT ================= */
+function ctxSummary(){var m=getModel(),s=getSym(),d=getDyse(),a=[];
+ if(m)a.push('Printer: '+m.name);if(s)a.push('Problem: '+s.name);if(d)a.push('Dysesjekk: '+d.name);
+ if(S.tried.length)a.push(S.tried.length+' steg prøvd');if(ageObj())a.push('Blekk: '+ageObj().label);return a;}
+function pushLena(html,actions){S.chat.push({who:'lena',html:html,actions:actions||[]})}
+function ensureLenaGreeting(){
+ if(!S.chat.length)pushLena('<p>Hei, jeg er Lena. Jeg er en AI-assistent hos CreativeArt, og svarer på spørsmål om produktene våre, sublimering, varmeoverføring og vinyl. Hva lurer du på?</p>');
+ var sig=sigOf();
+ if(hasCtx()&&sig!==S.lenaSig){
+  var m=getModel(),s=getSym(),bits=[],t='Jeg ser at du ';
+  if(m)bits.push('har '+esc(m.name));if(s)bits.push('ser «'+esc(s.name.toLowerCase())+'» på printen');
+  t+=bits.length?bits.join(' og '):'har fortalt meg litt om blekket ditt';
+  if(S.tried.length)t+=', og at du allerede har prøvd '+S.tried.length+' steg uten at det løste seg';
+  t+='. Skal vi fortsette der du slapp, eller har du et annet spørsmål?';
+  var ac=[{label:'Fortsett feilsøkingen',act:'tab:feil'}];if(S.tried.length)ac.push({label:'Snakk med Renate',act:'renate'});
+  pushLena('<p>'+t+'</p>',ac);S.lenaSig=sig;}
+}
+function renateOffer(){var m=getModel();
+ if(S.booked&&S.slot)return {html:'<p>Du har allerede booket en økt med Renate: <strong>'+esc(S.slot)+'</strong>. Vil du bytte tid?</p>',actions:[{label:'Bytt tid',act:'rebook'},{label:'Se PDF-saken',act:'pdf'}]};
+ if(unsupported())return {html:'<p>Jeg forstår at du vil ha hjelp. Renate gir dessverre ikke support på '+esc(m.name)+', så det beste er å kontakte stedet du kjøpte printeren. Jeg kan lage en PDF av saken som du kan sende dem.</p>',actions:[{label:'Lag PDF av saken',act:'pdf'}]};
+ var c=ctxSummary();
+ return {html:'<p>Da setter vi opp en én-til-én-økt med Renate. '+(c.length?'Jeg har fylt ut saken med det vi har gått gjennom ('+esc(c.join(' · '))+'), så du slipper å forklare alt på nytt.':'Du kan fortelle henne om problemet i økten.')+' Velg en tid som passer:</p>',actions:SLOTS.map(function(l,i){return {label:l,act:'slot:'+i}})};}
+function tipMsg(prefix){var c=curStep();
+ return {html:'<p>'+(prefix?prefix+' ':'')+'Prøv dette: <strong>'+esc(c.title)+'</strong></p><p>'+esc(c.text)+'</p>'+(c.media?'<p class="src">▶ '+esc(c.media)+'</p>':''),
+ actions:[{label:'Det løste seg!',act:'solved'},{label:'Fortsatt problemer',act:'yes'},{label:'Snakk med Renate',act:'renate'}]};}
+function askSymptom(){return {html:'<p>Hva ser du på printen? Velg det som ligner mest.</p>',actions:SYMPTOMS.map(function(x){return {label:x.name,act:'pick:'+x.id}})}}
+function markTip(ok){var c=curStep();S.tried=S.tried.slice(0,S.idx).concat([{title:c.title,ok:ok}])}
+function dyseCardHTML(){var h='<div class="stack" style="margin-top:8px">';
+ DYSE.forEach(function(d){h+='<button class="dyseopt" data-act="lenaAct" data-arg="dyse:'+d.id+'" data-lab="Mitt ligner: '+d.name+'">'+nozzleHTML(d)+'<span style="display:flex;flex-direction:column"><b>'+d.name+'</b><span style="font-size:13px;color:var(--mut)">'+d.hint+'</span></span></button>'});
+ return h+'</div>';}
+var LA={
+ yes:function(){
+  if(!S.symptom)return askSymptom();
+  if(S.tried.length<=S.idx)markTip(false);
+  S.idx++;
+  if(S.idx>=stepsOf().length){S.idx=stepsOf().length-1;var o=renateOffer();return {html:'<p>Nå har jeg gått gjennom alle tipsene jeg har for dette. Da tar vi ikke flere runder. La oss få Renate på saken.</p>'+o.html,actions:o.actions}}
+  return tipMsg(S.idx===1?'Helt i orden, vi prøver noe annet.':'Takk for at du prøver. Vi er nesten i mål.');},
+ unsure:function(){var s=getSym();
+  return {html:'<p>Ingen fare. '+(s?esc(s.dyseIntro):'En dysesjekk er et lite testmønster printeren lager selv, og viser om dysene er åpne.')+' Skal jeg vise deg eksempler, så ser vi hva som skjer?</p>',actions:[{label:'Vis eksempler på dysesjekk',act:'dysecard'},{label:'Snakk med Renate',act:'renate'}]};},
+ dysecard:function(){return {html:'<p>Her er tre vanlige mønstre. Hvilket ligner ditt mest? Vet du ikke hvordan du tar en dysesjekk, finner du videoen «Slik printer du en dysesjekk (0:45)» fra Renate i guiden.</p>'+dyseCardHTML(),actions:[]}},
+ dyse:function(v){S.dyse=v;S.answered++;
+  var t={hel:'Dysesjekken din ser fin ut, og det er bra. Da er det trolig noe annet enn tette dyser, så vi tar noen andre tips.',noen:'Noen hull er helt vanlig og kan som regel fikses med en hoderens (en skylling av dysene).',mange:'Mange hull betyr at flere dyser er tette. Det kan ta litt tid, men går som regel bra. Husk: ikke mer enn to rens på rad.'}[v];
+  return {html:'<p>'+t+'</p>',actions:[{label:'Prøv neste tips',act:'yes'},{label:'Snakk med Renate',act:'renate'}]};},
+ pick:function(v){S.symptom=v;if(!S.model)S.model='ukjent';S.dyse=null;S.idx=0;S.tried=[];var r=tipMsg('Takk! Jeg antar at du har en EcoTank.');if(S.model!=='ukjent')r=tipMsg('Takk!');return r;},
+ solved:function(){
+  if(S.symptom){if(S.tried.length<=S.idx)markTip(true);else if(S.tried.length)S.tried[S.tried.length-1].ok=true}
+  return {html:'<p>Så fint! Jeg har lagret hva som løste det, så Renate kan gjøre guiden enda bedre. Vil du få et varsel på mobilen, så det ikke skjer igjen?</p>',actions:[{label:'Ja, vis meg hvordan',act:'tab:vedl'},{label:'Lukk Printerhjelp',act:'close'}]};},
+ renate:function(){return renateOffer()},
+ rebook:function(){S.booked=false;S.slot=null;return renateOffer()},
+ slot:function(v){S.slot=SLOTS[+v];S.booked=false;
+  return {html:'<p>Du har valgt <strong>'+esc(S.slot)+'</strong>. Sjekk at nummeret stemmer, og velg hvordan Renate skal kontakte deg.</p>'+bkField(),actions:bkActs()};},
+ confirm:function(v){var ph=(S.bkPhone||'').replace(/\D/g,'');
+  if(ph.length<8)return {html:'<p>Nummeret ser ikke helt riktig ut. Skriv et mobilnummer med 8 siffer, og prøv igjen.</p>'+bkField(),actions:bkActs()};
+  S.booked=true;S.bkWay=v;
+  return {html:'<p><strong>Booket: '+esc(S.slot)+'.</strong> Renate '+(v==='ring'?'ringer deg':'sender deg en melding')+' på <strong>'+esc(S.bkPhone)+'</strong>. Hun har fått saken som PDF med alt vi har gått gjennom, så du slipper å forklare alt på nytt.</p>',actions:[{label:'Se PDF-saken',act:'pdf'},{label:'Få varsel på mobilen',act:'tab:vedl'},{label:'Lukk Printerhjelp',act:'close'}]};},
+ pdf:function(){
+  if(S.pdfShown)return {html:'<p>PDF-saken ligger allerede i samtalen over.</p>',actions:[]};
+  S.pdfShown=true;return {html:'<p>Her er saken. Dette er det Renate får.</p>'+pdfSheet()+'<p style="margin-top:8px"><button class="btn dark" data-act="printPdf">Last ned PDF</button></p>',actions:[]};}
+};
+function bkField(){return '<label class="f">Mobilnummer<input type="tel" inputmode="tel" data-bk="1" autocomplete="tel" value="'+esc(S.bkPhone)+'"></label>'}
+function bkActs(){return [{label:'Bekreft: Renate ringer meg',act:'confirm:ring'},{label:'Bekreft: Renate sender melding',act:'confirm:melding'},{label:'Velg en annen tid',act:'rebook'}]}
+function lenaTyped(fn){S.typing=true;renderChatLog();setTimeout(function(){S.typing=false;fn();renderChatLog();
+ var a=document.activeElement;if((!a||a===document.body||!document.contains(a))&&$('#chatlog'))$('#chatlog').focus({preventScroll:true})},850)}
+function lenaDo(a,label){
+ if(S.typing)return;
+ var p=a.split(':'),k=p[0],v=p[1];
+ if(k==='tab'){S.lenaOpen=false;nav({tab:v});return}
+ if(k==='sym'){if(!S.model)S.model='ukjent';S.lenaOpen=false;nav({tab:'feil',symptom:v,dyse:null,idx:0,tried:[],step:(unsupported()&&!S.generalOnly)?'ustottet':'tip'});return}
+ if(k==='close'){closePanel();return}
+ if(!LA[k])return;
+ S.chat.push({who:'user',text:label||a});
+ lenaTyped(function(){var r=LA[k](v);if(r)pushLena(r.html,r.actions)});
+}
+function kbMatch(t){var best=null,bs=0;
+ S.kb.forEach(function(e){var w=(e.q+' '+e.k).toLowerCase().split(/[^a-zæøå0-9]+/).filter(function(x){return x.length>3});
+  var sc=0;w.forEach(function(x){if(t.indexOf(x)>=0)sc++});if(sc>bs){bs=sc;best=e}});
+ return bs>0?best:null;}
+function rep(text,acts,ok){return {html:'<p>'+text+'</p>',actions:acts||[],answered:ok!==false}}
+function lenaReply(raw){
+ var t=raw.toLowerCase(),has=function(re){return re.test(t)},m=getModel(),d=getDyse();
+ var kb=kbMatch(t);
+ if(kb)return {html:'<p>'+esc(kb.a)+'</p><p class="src">Svar fra Renates kunnskapsbase</p>',actions:[],answered:true};
+ if(has(/\b(vær|været|fotball|politikk|aksjer|bitcoin|oppskrift|dikt|film)\b/))return rep('Det kan jeg dessverre ikke svare på. Jeg hjelper bare med spørsmål om CreativeArt: produkter, sublimering, varmeoverføring, vinyl og printerproblemer.',[],false);
+ if(has(/sawgrass|workforce/))return rep('Sawgrass og Epson WorkForce er printere Renate og CreativeArt ikke gir support på. Ekspertisen vår ligger på Epson EcoTank. Ta kontakt med stedet du kjøpte printeren. Jeg kan likevel vise generelle råd.',[{label:'Start feilsøking',act:'tab:feil'}]);
+ if(has(/^(hei|hallo|hei hei|god dag|hey)\b/))return rep('Hei! Hyggelig at du tok kontakt. Hva kan jeg hjelpe deg med?');
+ if(has(/\btakk\b/))return rep('Bare hyggelig! Si fra hvis det er noe mer jeg kan hjelpe med.');
+ if(has(/hva betyr dette steget/)){
+  if(S.symptom){var c=curStep();return rep('Steget «'+esc(c.title)+'»: '+esc(c.why||c.text)+' Bildet og videoen i steget viser det i praksis. Er du fortsatt usikker, kan jeg hjelpe deg videre.',[{label:'Fortsatt problemer',act:'yes'},{label:'Snakk med Renate',act:'renate'}]);}
+  return rep('Jeg ser ikke at du er midt i en feilsøking ennå. Hva ser du på printen?',SYMPTOMS.map(function(x){return {label:x.name,act:'pick:'+x.id}}));}
+ if(has(/\bblek(e|t|ere)?\b|utvasket|svake farger/))return rep('Bleke eller utvaskede farger kommer ofte av at man har printet på feil side av papiret, eller at lav kvalitet er valgt i utskriften. Det kan også være lite blekk i tankene.'+(S.age&&ageObj().id!=='a'?' Du har oppgitt at blekket ditt er '+ageObj().label.toLowerCase()+', og det kan også spille inn.':''),[{label:'Hjelp meg med bleke farger',act:'sym:bleke'}]);
+ if(has(/stripe|linjer/))return rep('Striper betyr som regel at noen dyser (de bittesmå hullene blekket kommer ut av) har tettet seg, ofte fordi printeren har stått ubrukt noen uker. Det er ikke din feil, og det kan som regel fikses selv.'+(d?' Jeg ser at dysesjekken din viste «'+esc(d.name.toLowerCase())+'», så vi kan bygge videre på det.':'')+' Skal jeg hjelpe deg videre?',[{label:'Hjelp meg med striper',act:'sym:striper'}]);
+ if(has(/gul|gulning|skygge/))return rep('Gul skygge kommer ofte av gammelt blekk (eldre enn 12–18 måneder), eller for høy varme eller tid på pressen.'+(S.age&&(ageObj().id==='c'||ageObj().id==='d')?' Du har oppgitt at blekket ditt er '+ageObj().label.toLowerCase()+', så det er høyst sannsynlig årsaken.':''),[{label:'Hjelp meg med gul skygge',act:'sym:gul'},{label:'Se blekkbytte',act:'tab:blekk'}]);
+ if(has(/feil farge|farger|fargene|photoshop/))return rep('Feil farger kommer ofte av at en farge står i feil kammer, eller av fargeoppsettet i Photoshop. Photoshop kan se stort ut, men vi har en egen veiledning med skjermbilder som viser nøyaktig hvor du klikker.',[{label:'Hjelp meg med feil farger',act:'sym:farger'}]);
+ if(has(/ingenting|blankt|blank|tomt ark/))return rep('Når arket kommer ut blankt, er dysene ofte helt tette, eller tankene er tomme. Vi sjekker blekknivået først og tar deretter en hoderens.',[{label:'Hjelp meg med blankt ark',act:'sym:blank'}]);
+ if(has(/blekk|julemarked|leverandør/))return rep('Blekket holder 12–18 måneder. Den gamle blekkleverandøren er lagt ned, så alle printere må over på nytt blekk før julemarkedene.'+(S.age?' Du har oppgitt at ditt er '+ageObj().label.toLowerCase()+'. '+esc(ageObj().text):' Fortell meg hvor gammelt ditt er i fanen Blekkbytte, så får du et konkret råd.'),[{label:'Åpne blekkbytte-guiden',act:'tab:blekk'}]);
+ if(has(/påminnelse|varsel|14|sms|e-post|epost|rutine|vedlike|app/))return rep('Printeren trives best når du bruker den jevnlig. Med vedlikeholdsappen på mobilen får du et varsel hver 7. eller hver 14. dag, akkurat som du vil. Du får bare én SMS med lenken, og så kommer varslene fra appen.',[{label:'Vis meg hvordan',act:'tab:vedl'}]);
+ if(has(/dysesjekk|dyse|tett/))return rep('En dysesjekk er et lite testmønster printeren lager selv. Er alle linjene hele, er dysene åpne. Mangler det linjer, er noen tette. Jeg kan vise deg eksempler.',[{label:'Vis eksempler på dysesjekk',act:'dysecard'}]);
+ if(has(/dyprens|hoderens|rens\b/))return rep('Renate bruker denne rekkefølgen: én eller to vanlige hoderens, så én dyprens, deretter et døgns hvile, og til slutt hele ark med rene farger. Ikke kjør mange rens på rad, for det bruker bare opp blekk.',[{label:'Hjelp meg med striper',act:'sym:striper'}]);
+ if(has(/\b(renate|menneske|ekte person|snakke med|ringe|book|hjelp av)\b|\btid\b/)){var o=renateOffer();return {html:o.html,actions:o.actions,answered:true}}
+ if(has(/vinyl|varmepresse|presse|polyester|produkt|anbefal/))return rep('Det spørsmålet skal jeg svare på ved hjelp av produktinformasjonen i butikken, og anbefale et konkret produkt med lenke. I denne prototypen er produktsvarene ikke koblet til ennå, så dette er bare en visning av hvordan svaret vil se ut.',[],false);
+ if(has(/blekkpute|pute/))return rep('Blekkputen er en svamp som samler opp blekk fra rensene. Når printeren sier at den er full, må den byttes. Vi har en egen guide, og Renate hjelper deg med å nullstille telleren.',[{label:'Vis guiden',act:'sym:pute'}]);
+ if(has(/pris|bestill|kjøp|kurv/))return rep('Du kan legge blekkbyttepakken rett i handlekurven fra blekkbytte-guiden. Pakken har blekk, rensevæske, sprøyte og hansker.',[{label:'Gå til blekkbytte',act:'tab:blekk'}]);
+ return rep('Hm, det har jeg ikke et godt svar på akkurat nå, og jeg vil heller ikke gjette. Jeg kan sette deg opp med Renate, så får du svar fra et menneske.',[{label:'Snakk med Renate',act:'renate'},{label:'Hjelp meg med printeren',act:'tab:feil'}],false);
+}
+function sendUser(text){text=(text||'').trim();if(!text||S.typing)return;
+ S.chat.push({who:'user',text:text});S.draft='';var inp=$('#chatin');if(inp)inp.value='';
+ S.typing=true;renderChatLog();
+ setTimeout(function(){var r=lenaReply(text);S.typing=false;
+  S.chat.push({who:'lena',html:r.html,actions:r.actions||[]});
+  if(r.answered)S.answered++;else S.unanswered++;renderChatLog();},950);}
+function suggestions(){var s=[];
+ if(S.tried.length)s.push('Jeg vil snakke med Renate');
+ s.push('Hva er en dysesjekk?','Hvorfor blir trykket blekt?','Hvilken vinyl passer på polyester?','Hvilken varmepresse bør jeg velge?','Hvor gammelt kan blekket være?');
+ return s.slice(0,5);}
+function chipsHTML(){return suggestions().map(function(q){return '<button class="chip" data-act="chip" data-arg="'+esc(q)+'">'+esc(q)+'</button>'}).join('')}
+function ctxBar(){var c=ctxSummary();if(S.booked&&S.slot)c.push('Booket: '+S.slot);
+ return c.length?'<div class="ctxbar" id="ctxbar"><b>Lena vet så langt:</b>'+c.map(function(x){return '<span class="t">'+esc(x)+'</span>'}).join('')+'</div>':'<div id="ctxbar" class="ctxbar" hidden></div>';}
+function renderChatLog(){var log=$('#chatlog');if(!log)return;
+ var h='';S.chat.forEach(function(c){
+  if(c.who==='user')h+='<div class="msg user"><div class="ubub">'+esc(c.text)+'</div></div>';
+  else{h+='<div class="msg"><div class="lena-row"><span class="lena-av" aria-hidden="true">L</span><div class="lena-bub"><span class="lena-name">Lena <em>AI</em></span>'+c.html+'</div></div>';
+   if(c.actions&&c.actions.length){h+='<div class="acts">';c.actions.forEach(function(a){h+='<button class="chip act" data-act="lenaAct" data-arg="'+a.act+'" data-lab="'+esc(a.label)+'">'+esc(a.label)+'</button>'});h+='</div>';}
+   h+='</div>';}});
+ if(S.typing)h+='<div class="msg"><div class="lena-row"><span class="lena-av" aria-hidden="true">L</span><div class="lena-bub"><span class="sr">Lena skriver …</span><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span></div></div></div>';
+ log.innerHTML=h;log.scrollTop=log.scrollHeight;
+ var ch=$('#chatchips');if(ch)ch.innerHTML=chipsHTML();
+ var cb=$('#ctxbar');if(cb)cb.outerHTML=ctxBar();}
+function viewLena(){
+ return ctxBar()+'<div class="chatlog" id="chatlog" tabindex="-1" role="log" aria-live="polite" aria-label="Samtale med Lena"></div>'
+ +'<div class="chips" id="chatchips" aria-label="Forslag til spørsmål">'+chipsHTML()+'</div>'
+ +'<form class="composer" id="chatform"><label class="sr" for="chatin">Skriv en melding til Lena</label><input id="chatin" type="text" autocomplete="off" placeholder="Skriv en melding" value="'+esc(S.draft)+'"><button type="submit" aria-label="Send melding"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>'
+ +'<p class="fine">Lena er en AI og kan ta feil. Prototype: Lenas svar er forhåndsskrevet og ikke koblet til en ekte KI-modell. Vi i CreativeArt kan lese samtalen.</p>';}
+function openLenaChat(mode){
+ S.lenaOpen=true;
+ if(mode==='ask'){
+  if(!S.chat.length)pushLena('<p>Hei igjen! Jeg er Lena, AI-assistent hos CreativeArt.</p>');
+  pushLena('<p>Det var synd at det ikke hjalp, men det er helt normalt. <strong>Er det enda problemer?</strong></p>',[{label:'Ja, fortsatt problemer',act:'yes'},{label:'Jeg er usikker på hva jeg ser',act:'unsure'},{label:'Nei, det løste seg',act:'solved'},{label:'Snakk med Renate',act:'renate'}]);
+  S.lenaSig=sigOf();
+ }else if(mode==='renate'){
+  if(!S.chat.length)pushLena('<p>Hei, jeg er Lena, AI-assistent hos CreativeArt.</p>');
+  var o=renateOffer();pushLena(o.html,o.actions);S.lenaSig=sigOf();
+ }else ensureLenaGreeting();
+ focusMode='heading';render();}
+
+/* ================= VEDLIKEHOLD (versjon 3: installasjonsguide) ================= */
+var INSTALL={
+ ios:[{t:'Åpne lenken',x:'Trykk på lenken i SMS-en, eller skann QR-koden på printeren. Lenken åpnes i Safari.'},
+  {t:'Trykk på Del-knappen',x:'Det er firkanten med en pil opp (□↑) nederst på skjermen.'},
+  {t:'Velg «Legg til på Hjem-skjerm»',x:'Rull litt ned i menyen hvis du ikke ser valget. Trykk så «Legg til» øverst til høyre.'},
+  {t:'Åpne appen og tillat varsler',x:'Trykk på det røde ikonet på hjemskjermen. Når mobilen spør om varsler, trykker du «Tillat».'}],
+ android:[{t:'Åpne lenken',x:'Trykk på lenken i SMS-en, eller skann QR-koden på printeren. Lenken åpnes i Chrome.'},
+  {t:'Trykk på menyen',x:'Det er de tre prikkene (⋮) øverst til høyre.'},
+  {t:'Velg «Installer app»',x:'På noen mobiler heter det «Legg til på startsiden». Trykk så «Installer».'},
+  {t:'Åpne appen og tillat varsler',x:'Trykk på det røde ikonet på startsiden. Når mobilen spør om varsler, trykker du «Tillat».'}]
+};
+function miniPhone(p,i){var hl='#B0120A',bar=p==='ios';
+ var g='<svg width="58" height="104" viewBox="0 0 58 104" aria-hidden="true"><rect x="1" y="1" width="56" height="102" rx="10" fill="#141414"/><rect x="4" y="5" width="50" height="94" rx="7" fill="'+(i===3?'#5a6f8a':'#fff')+'"/>';
+ if(i===0)g+='<rect x="8" y="16" width="38" height="20" rx="6" fill="#e9eef7"/><rect x="11" y="21" width="26" height="3" fill="#888"/><rect x="11" y="27" width="20" height="3" fill="'+hl+'"/>';
+ if(i===1)g+=(bar?'<rect x="4" y="84" width="50" height="15" fill="#f1f1f1"/><rect x="24" y="87" width="10" height="9" rx="1.5" fill="none" stroke="'+hl+'" stroke-width="2"/><path d="M29 84v7M26 87l3-3 3 3" stroke="'+hl+'" stroke-width="2" fill="none"/>':'<rect x="4" y="5" width="50" height="12" fill="#f1f1f1"/><circle cx="48" cy="8" r="1.4" fill="'+hl+'"/><circle cx="48" cy="11" r="1.4" fill="'+hl+'"/><circle cx="48" cy="14" r="1.4" fill="'+hl+'"/><circle cx="48" cy="11" r="5" fill="none" stroke="'+hl+'" stroke-width="1.5"/>')+'<rect x="10" y="26" width="38" height="4" fill="#ddd"/><rect x="10" y="34" width="30" height="4" fill="#ddd"/>';
+ if(i===2)g+='<rect x="4" y="50" width="50" height="49" rx="6" fill="#f4f4f4"/><rect x="8" y="56" width="42" height="7" rx="2" fill="#ddd"/><rect x="8" y="67" width="42" height="9" rx="2" fill="'+hl+'"/><rect x="8" y="80" width="42" height="7" rx="2" fill="#ddd"/>';
+ if(i===3)g+='<rect x="10" y="16" width="11" height="11" rx="3" fill="#fff" opacity=".5"/><rect x="24" y="16" width="11" height="11" rx="3" fill="#fff" opacity=".5"/><rect x="38" y="16" width="11" height="11" rx="3" fill="#B0120A" stroke="#fff" stroke-width="1.5"/><rect x="8" y="40" width="42" height="16" rx="4" fill="#fff"/><rect x="11" y="44" width="22" height="3" fill="#555"/><rect x="11" y="50" width="16" height="3" fill="'+hl+'"/>';
+ return g+'</svg>';}
+function viewVedl(){
+ var steps=INSTALL[S.plat],ios=S.plat==='ios',f=S.freq;
+ var h=lena('Printeren trives best når den brukes jevnlig. Med vedlikeholdsappen på mobilen får du et varsel når det er tid, så du slipper å huske det selv. Du får bare én SMS med lenken. Etter det kommer varslene fra appen, helt gratis.');
+ h+='<h3 class="h3s focus-target" tabindex="-1">Få påminnelse på mobilen</h3><p class="sub">Appen ligger på hjemskjermen som en vanlig app, men du trenger ikke App Store eller Google Play.</p>'
+ +'<p class="q">Hvor ofte vil du ha varsel?</p><div class="radios" role="radiogroup" aria-label="Hvor ofte">'
+ +[7,14].map(function(n){return '<button role="radio" aria-checked="'+(f===n)+'" data-act="freq" data-arg="'+n+'" data-fk="fq-'+n+'">'+(n===7?'Hver uke':'Hver 14. dag')+'</button>'}).join('')+'</div>'
+ +'<p style="margin:8px 0 0;font-size:14px;color:var(--mut)">Første varsel: <strong style="color:var(--ink)">'+fmtDate(new Date(Date.now()+f*86400000))+' kl. '+S.notifTime+'</strong>. Du kan endre dette i appen.</p>';
+ h+='<div class="sect"><h3 class="h3s">Slik legger du appen på mobilen</h3><p class="sub" style="margin-bottom:10px">Velg hvilken mobil du har. Det tar under ett minutt.</p><div class="radios" role="radiogroup" aria-label="Type mobil">'
+ +'<button role="radio" aria-checked="'+ios+'" data-act="plat" data-arg="ios" data-fk="pl-ios">iPhone</button><button role="radio" aria-checked="'+!ios+'" data-act="plat" data-arg="android" data-fk="pl-and">Android</button></div><ol class="isteps">'
+ +steps.map(function(x,i){return '<li>'+miniPhone(S.plat,i)+'<div><b>'+(i+1)+'. '+x.t+'</b><p>'+x.x+'</p></div></li>'}).join('')+'</ol>'
+ +(ios?'<p class="fine2" style="margin-top:8px">Varsler på iPhone krever iOS 16.4 eller nyere.</p>':'')+'</div>';
+ h+='<div class="sect"><h3 class="h3s">Få lenken på SMS</h3><label class="f" for="smsnr">Mobilnummer<input id="smsnr" type="tel" inputmode="tel" autocomplete="tel" value="'+esc(S.bkPhone)+'"></label>'
+ +'<label class="consent"><input type="checkbox" data-act="smsConsent" data-fk="smsc"'+(S.smsConsent?' checked':'')+'><span>Jeg samtykker til at CreativeArt sender meg én SMS med lenken til appen. Nummeret brukes ikke til noe annet.</span></label>';
+ h+=S.linkSent?'<div class="okbox" role="status"><strong>Lenken er sendt (simulert).</strong> Du får bare denne ene SMS-en. Åpne den på mobilen og følg stegene over.</div>'
+  :'<button class="btn red" data-act="sendLink"'+(S.smsConsent?'':' disabled')+'>Send meg lenken på SMS</button>'+(S.smsConsent?'':'<p style="margin:6px 0 0;font-size:12px;color:var(--mut)">Huk av for samtykke for å sende.</p>');
+ h+='<button class="btn dark" data-act="phoneOpen" style="margin-top:12px">Se hvordan appen ser ut</button></div>';
+ return h+lenaLink;
+}
+
+/* ================= TELEFON-SIMULERING (PWA) ================= */
+function streak(){var n=0;for(var k=S.log.length-1;k>=0&&S.log[k];k--)n++;return n}
+function clk(){return new Date().toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit'})}
+function sbar(dark){return '<div class="sbar"'+(dark?'':' style="color:#fff"')+'><span class="sbt">'+clk()+'</span><span>▂▄▆ ᯤ ▮</span></div>'}
+function phoneScreen(){
+ var sc=P.screen;
+ if(sc==='home'){var apps=[['📞','Telefon'],['💬','Meldinger'],['📷','Kamera'],['🖼️','Bilder'],['🗺️','Kart'],['⏰','Klokke'],['⚙️','Innstillinger']];
+  return '<div class="scr home">'+sbar()+'<div class="hgrid">'+apps.map(function(a){return '<span class="happ"><i>'+a[0]+'</i>'+a[1]+'</span>'}).join('')
+  +'<button class="happ ca" data-act="pOpen" aria-label="Åpne CA Vedlikehold"><i>🖨️</i>CA Vedlikehold</button></div>'
+  +'<p class="hhint">Appen er lagt på hjemskjermen. Trykk på det røde ikonet for å åpne den.</p></div>';}
+ if(sc==='splash')return '<div class="scr splash"><span style="font-size:44px">🖨️</span>CA Vedlikehold</div>';
+ if(sc==='lock'){var d=new Date();return '<div class="scr lock">'+sbar()+'<div class="clk">'+clk()+'</div><div class="dt">'+fmtDate(d)+'</div>'
+  +'<button class="notif" data-act="pFromNotif"><i>🖨️</i><span><small>CA Vedlikehold · nå</small><b>Tid for vedlikehold</b><br>Print en vedlikeholdsutskrift i dag, så holder dysene seg åpne. Trykk for å åpne.</span></button></div>';}
+ var tabs=[['rutine','Rutine','🗓️'],['logg','Logg','✅'],['sjekk','Sjekkliste','☑️'],['hjelp','Hjelp','❓']],b='';
+ var doneToday=S.log[S.log.length-1],next=new Date(Date.now()+(doneToday?S.freq:0)*86400000);
+ if(P.tab==='rutine')b='<div class="appcard"><p style="margin:0;font-size:13px;color:var(--mut)">Neste vedlikehold</p><p class="big" style="margin:0">'+(doneToday?fmtDate(next):'I dag')+'</p><p style="margin:2px 0 0;font-size:13px">'+(S.freq===7?'Hver uke':'Hver 14. dag')+' · kl. '+S.notifTime+'</p></div>'
+  +'<div class="appcard"><h3>Dagens oppgave</h3><ol><li>Slå på printeren</li><li>Print vedlikeholdsutskriften (dysesjekk)</li><li>Hull i mønsteret? Kjør én hoderens</li></ol></div>'
+  +(doneToday?'<div class="okbox"><strong>Gjort i dag ✓</strong> '+streak()+' ganger på rad. <button data-act="pUndo">Angre</button></div>':'<button class="btn red" data-act="pDone">Jeg har gjort det i dag ✓</button>');
+ if(P.tab==='logg')b='<h3>Loggen din</h3><p style="margin:0 0 10px;font-size:13px;color:var(--mut)">'+streak()+' ganger på rad. Trykk på en rute for å endre.</p><div class="cells app">'
+  +S.log.map(function(d,i){var last=i===S.log.length-1;return '<button class="cell'+(last?' now':'')+'" data-act="logToggle" data-arg="'+i+'" aria-pressed="'+d+'" aria-label="'+(last?'Denne gangen':'Gang '+(i+1))+(d?', gjort':', ikke gjort')+'">'+(last?'Nå':(i+1))+'</button>'}).join('')+'</div>';
+ if(P.tab==='sjekk')b='<h3>Sjekkliste</h3><p style="margin:0 0 6px;font-size:13px;color:var(--mut)">'+S.season.filter(Boolean).length+' av '+SEASON.length+' klart</p>'
+  +SEASON.map(function(l,i){return '<button class="chk" data-act="seasonToggle" data-arg="'+i+'" aria-pressed="'+S.season[i]+'"><span class="bx">'+(S.season[i]?'✓':'')+'</span><span class="tx2">'+l+'</span></button>'}).join('');
+ if(P.tab==='hjelp')b='<h3>Trenger du hjelp?</h3><div class="stack"><button class="btn red" data-act="pHelp" data-arg="feil">Noe er galt med printen</button><button class="btn ghost" data-act="pHelp" data-arg="renate">Kontakt Renate</button></div><p style="margin:12px 0 0;font-size:13px;color:var(--mut)">Lenkene åpner Printerhjelp i nettbutikken.</p>';
+ var set=P.settings?'<div class="sheet2"><h3>Innstillinger</h3><p class="q" style="margin:0">Hvor ofte?</p><div class="radios">'+[7,14].map(function(n){return '<button role="radio" aria-checked="'+(S.freq===n)+'" data-act="freq" data-arg="'+n+'">'+(n===7?'Hver uke':'Hver 14. dag')+'</button>'}).join('')+'</div>'
+  +'<p class="q" style="margin:0">Tidspunkt</p><div class="radios">'+['09:00','12:00','18:00'].map(function(t){return '<button role="radio" aria-checked="'+(S.notifTime===t)+'" data-act="pTime" data-arg="'+t+'">'+t+'</button>'}).join('')+'</div>'
+  +'<button class="chk" data-act="pNotif" aria-pressed="'+S.notifOn+'"><span class="bx">'+(S.notifOn?'✓':'')+'</span><span>Varsler er '+(S.notifOn?'på':'av')+'</span></button><button class="btn dark" data-act="pSetClose">Ferdig</button></div>':'';
+ return '<div class="scr">'+'<div style="background:var(--red);color:#fff">'+sbar()+'</div><div class="apph"><b>CA Vedlikehold</b><button data-act="pSet" aria-label="Innstillinger">⚙️</button></div><div class="appb">'+b+'</div>'
+  +'<nav class="tabbar" aria-label="Appmeny">'+tabs.map(function(t){return '<button data-act="pTab" data-arg="'+t[0]+'" aria-current="'+(P.tab===t[0])+'"><span aria-hidden="true">'+t[2]+'</span>'+t[1]+'</button>'}).join('')+'</nav>'+set+'</div>';}
+function renderPhone(){if(!P.open)return;
+ $('#phbox').innerHTML='<div class="phone" aria-label="Simulert mobil">'+phoneScreen()+'</div><div class="phctl"><h2 id="phtitle" tabindex="-1">Vedlikeholdsappen (simulert)</h2>'
+ +'<p>Slik ser appen ut når kunden har lagt den på hjemskjermen. Trykk på ikonet for å åpne den, eller simuler et varsel.</p>'
+ +'<button class="btn red" data-act="pSim">▶ Simuler varsel</button><button class="btn ghost" data-act="pHome">Til hjemskjermen</button><p id="phmsg" role="status" style="color:var(--warn)"></p>'
+ +'<details class="how"><summary>Hvordan virker dette?</summary><div class="howb"><p style="margin:0;font-size:14px">En ekte versjon er en <strong>PWA</strong>: en nettside med en liten manifest-fil som gjør at den kan legges på hjemskjermen. Den virker på både iPhone (iOS 16.4 eller nyere) og Android uten App Store eller Google Play. Varslene sendes som push-varsler med Web Push og VAPID-nøkler, så de koster ingenting per varsel, i motsetning til SMS. Avkrysningene lagres på mobilen.</p><p class="fine2">I denne prototypen er alt simulert.</p></div></details>'
+ +'<button class="btn dark" data-act="phoneClose">Lukk</button></div>';}
+function openPhone(t){P.open=true;P.lastOpener=t||document.activeElement;$('#phonewrap').hidden=false;renderPhone();$('#phtitle').focus()}
+function closePhone(){P.open=false;clearTimeout(P.t);$('#phonewrap').hidden=true;var o=P.lastOpener;if(o&&o.focus&&document.contains(o))o.focus()}
+
+/* ================= PRODUKTSIDE (simulert) ================= */
+function renderProd(){$('#prodbox').innerHTML='<div class="adm-h" style="border-radius:16px 16px 0 0"><h2 id="prodtitle" tabindex="-1" style="font-size:19px">Blekkbyttepakke for Epson EcoTank</h2><button class="xbtn" data-act="prodClose" aria-label="Lukk">'+XSVG+'</button></div><div class="prodb">'
+ +'<div class="prodimg" aria-hidden="true">'+INK.map(function(c){return '<span style="background:'+c+'"></span>'}).join('')+'<span style="background:#dfe9ef;width:26px;height:50px"></span></div>'
+ +'<p style="margin:0 0 6px;font-weight:700;font-size:20px">[PRIS] kr</p><p style="margin:0 0 10px">Alt du trenger for å bytte til det nye blekket:</p><ul class="need"><li>Nytt sublimeringsblekk i fire farger (C, M, Y, K)</li><li>Rensevæske til å skylle tankene</li><li>Sprøyte og slange til å tømme tankene</li><li>Hansker og tørkepapir</li><li>Lenke til Renates video for hele byttet</li></ul>'
+ +'<button class="btn red" data-act="addInk" style="margin-top:14px">'+(S.inkAdded?'✓ Lagt i kurven. Fjern':'Legg i kurv')+'</button><p class="fine2" style="margin-top:8px">Simulert produktside i prototypen.</p></div>';}
+function openProd(t){PR.open=true;PR.lastOpener=t;$('#prodwrap').hidden=false;renderProd();$('#prodtitle').focus()}
+function closeProd(){PR.open=false;$('#prodwrap').hidden=true;var o=PR.lastOpener;if(o&&o.focus&&document.contains(o))o.focus()}
+var PR={open:false};
+
+/* ================= BLEKKBYTTE ================= */
+function viewBlekk(){var ag=ageObj(),done=S.ink.filter(Boolean).length;
+ var h=lena(ag?(ag.id==='c'||ag.id==='d'?'Takk for at du sa fra. Blekket ditt er '+ag.label.toLowerCase()+', og det er verdt å bytte nå. Jeg tar deg gjennom det steg for steg.':'Takk! Blekket ditt er '+ag.label.toLowerCase()+'. Alle må likevel over på nytt blekk før julemarkedene, så det lønner seg å ta byttet i ro og mak.'):'Alle printere må over på nytt blekk før julemarkedene, siden den gamle leverandøren er lagt ned. Det gjelder ikke bare deg. Fortell meg hvor gammelt blekket ditt er, så gir jeg et konkret råd.');
+ h+='<div class="warn big"><span><strong>⚠️ Bestill blekkbyttepakken FØR du starter.</strong> Ikke tøm tanken før du har nytt blekk klart.</span><button class="btn red auto" data-act="prodOpen">Se blekkbyttepakken</button></div>'
+ +'<div class="warn"><strong>Alle må over på nytt blekk før julemarkedene.</strong> Den gamle blekkleverandøren er lagt ned.</div>'
+ +'<h3 class="h3s focus-target" tabindex="-1">Hvor gammelt er blekket ditt?</h3><p style="margin:0 0 10px;color:var(--mut);font-size:14px">Blekket holder 12–18 måneder.</p><div class="agegrid">';
+ AGES.forEach(function(a){h+='<button class="pill" data-act="age" data-arg="'+a.id+'" data-fk="ag-'+a.id+'" aria-pressed="'+(S.age===a.id)+'">'+a.label+'</button>'});
+ h+='</div>';
+ if(ag)h+='<div style="margin-top:10px;border-radius:8px;padding:12px 14px;background:'+TONES[ag.tone][0]+';color:'+TONES[ag.tone][1]+';font-size:14px"><strong>'+ag.title+'.</strong> '+ag.text+'</div>';
+ h+='<div class="sect"><h3 class="h3s">Dette trenger du</h3><ul class="need"><li>Blekkbyttepakken (blekk, rensevæske, sprøyte og hansker)</li><li>Papir og tørkepapir å legge under</li><li>Omtrent én time uten avbrudd</li></ul><p class="fine2" style="margin-top:6px">Mangler du utstyret fra startpakken? Alt følger med blekkbyttepakken.</p></div>'
+ +'<div class="sect"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px"><h3 class="h3s">Guide: tømme og fylle</h3><span style="font-weight:700;color:var(--red-d);font-size:14px">'+done+' av '+INKSTEPS.length+'</span></div>'
+ +'<div class="ibar"><i style="width:'+Math.round(done/INKSTEPS.length*100)+'%"></i></div>'+videoBox('blekk','Hele blekkbyttet (video fra Renate)');
+ INKSTEPS.forEach(function(st,i){var d=S.ink[i];h+='<button class="istep" data-act="inkToggle" data-arg="'+i+'" data-fk="ik-'+i+'" aria-pressed="'+d+'"><span class="dot">'+(d?'✓':(i+1))+'</span><span><span class="ttl">'+st.title+'</span><span class="d">'+st.text+'</span></span></button>'});
+ h+='</div><div class="inkcard"><div class="inkbars" aria-hidden="true">'+INK.map(function(c,i){return '<span style="background:'+c+(i===2?';color:#1d1c20':'')+'">'+INKL[i]+'</span>'}).join('')+'</div><div style="flex:1;min-width:0"><p style="margin:0;font-weight:700;font-size:14px">Blekkbyttepakke: blekk, rensevæske, sprøyte og hansker</p><p style="margin:0;font-size:13px;color:var(--mut)">[PRIS] kr</p></div><button class="btn red auto" style="min-height:44px;font-size:14px;padding:0 14px" data-act="addInk" data-fk="addink">'+(S.inkAdded?'Fjern fra kurv':'Legg i kurv')+'</button></div>';
+ if(S.inkAdded)h+='<p class="note" role="status">Lagt i kurven. Første steg i guiden er markert som gjort.</p>';
+ return h+lenaLink;
+}
+
+/* ================= RENDER ================= */
+var TABS=[['feil','Feilsøking'],['vedl','Vedlikehold'],['blekk','Blekkbytte']];
+function buildTabs(){$('#tabs').innerHTML=TABS.map(function(t){return '<button class="tab" role="tab" id="tab-'+t[0]+'" data-act="tab" data-arg="'+t[0]+'" aria-selected="false" tabindex="-1">'+t[1]+'</button>'}).join('')}
+function view(){return {feil:viewFeil,vedl:viewVedl,blekk:viewBlekk}[S.tab]()}
+var XSVG='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+function renderHeader(){var d=daysLeft(),sub=d>0?d+' dager til julemarkedene · blekkbytte før sesongen':'Julemarkedsesongen er her · hold printeren klar';
+ $('#ph').innerHTML=S.lenaOpen
+  ?'<button class="xbtn plain" data-act="lenaBack" aria-label="Tilbake til Printerhjelp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><span class="lena-av" style="box-shadow:0 0 0 2px var(--red),0 0 0 4px #fff" aria-hidden="true">L</span><div class="ttl"><h2 id="ptitle" tabindex="-1">Lena <em>AI</em></h2><p>CreativeArt kundeservice</p></div><button class="xbtn" data-act="closeHelp" aria-label="Lukk">'+XSVG+'</button>'
+  :'<div class="ttl"><h2 id="ptitle" tabindex="-1">Printerhjelp</h2><p>'+sub+'</p></div><button class="xbtn" data-act="closeHelp" aria-label="Lukk">'+XSVG+'</button>';}
+function render(){
+ $('#cartn').textContent=S.inkAdded?1:0;$('#cartbtn').setAttribute('aria-label','Handlekurv, '+(S.inkAdded?1:0)+(S.inkAdded?' vare':' varer'));
+ if(!S.open)return;
+ renderHeader();
+ $('#tabs').hidden=S.lenaOpen;
+ TABS.forEach(function(t){var b=$('#tab-'+t[0]);b.setAttribute('aria-selected',String(S.tab===t[0]));b.tabIndex=S.tab===t[0]?0:-1});
+ var ae=document.activeElement,fk=ae&&ae.getAttribute&&ae.getAttribute('data-fk'),body=$('#pbody'),sc=body.scrollTop;
+ body.className='pbody'+(S.lenaOpen?' chatmode':'');
+ if(S.lenaOpen){body.removeAttribute('role');body.setAttribute('aria-labelledby','ptitle')}
+ else{body.setAttribute('role','tabpanel');body.setAttribute('aria-labelledby','tab-'+S.tab)}
+ body.innerHTML=S.lenaOpen?viewLena():view();
+ if(S.lenaOpen)renderChatLog();
+ if(focusMode==='heading'){var f=S.lenaOpen?$('#chatin'):$('.focus-target',body);if(f)f.focus({preventScroll:true});body.scrollTop=0;focusMode='keep'}
+ else{if(fk){var e=body.querySelector('[data-fk="'+fk+'"]');if(e)e.focus({preventScroll:true})}body.scrollTop=sc}
+}
+function openPanel(opener){lastOpener=opener||document.activeElement;S.open=true;$('#panelwrap').hidden=false;$('#fab').hidden=true;$('#teaser').hidden=true;
+ if(S.lenaOpen&&!S.chat.length)ensureLenaGreeting();
+ render();if(S.lenaOpen){var i=$('#chatin');if(i)i.focus()}else $('#ptitle').focus()}
+function closePanel(){S.open=false;$('#panelwrap').hidden=true;$('#fab').hidden=false;if(lastOpener&&lastOpener.focus&&document.contains(lastOpener))lastOpener.focus();else $('#fab').focus()}
+function resetFlow(){assign({step:'modell',model:null,symptom:null,dyse:null,idx:0,tried:[],generalOnly:false,fromQR:false,play:null,bas:{b:null,v:null},tomorrow:false})}
+
+/* ================= RENATE-VISNING (DEMO) ================= */
+function adminHTML(){
+ var tabs=[['saker','Bookede saker'],['guider','Rediger guider'],['opp','Last opp dokument'],['kunnskap','Lena-kunnskap']];
+ var h='<div class="adm-h"><div><h2 id="atitle" style="font-size:20px" tabindex="-1">Renate-visning (demo)</h2><p style="margin:0;font-size:13px;color:#d9d7d4">CreativeArt-administrasjon · saker, guider og Lena</p></div><button class="xbtn" data-act="adminClose" aria-label="Lukk Renate-visning">'+XSVG+'</button></div>';
+ h+='<div class="adm-tabs" role="tablist">'+tabs.map(function(t){return '<button role="tab" aria-selected="'+(A.tab===t[0])+'" data-act="adminTab" data-arg="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div class="adm-b">';
+ if(A.tab==='saker'){
+  var rows=[{no:'CA-2611-0131',i:1,pr:'Epson EcoTank',sy:'Gul skygge',n:3,x:'Noen hull'},{no:'CA-2611-0138',i:3,pr:'Epson EcoTank',sy:'Striper',n:2,x:'Mange hull'}];
+  if(S.booked&&S.slot){var c=caseData();rows.push({no:CASE_NO,i:SLOTS.indexOf(S.slot),pr:c.printer,sy:c.symptom,n:S.tried.length,x:c.dyse,nw:true});}
+  rows.sort(function(a,b){return a.i-b.i});
+  h+='<p style="margin:0 0 12px;color:var(--mut)">Sortert etter booket tid. Hver sak har en PDF med alt kunden har prøvd, og en oppsummering fra Lena.</p><div style="overflow:auto"><table class="t"><thead><tr><th>Tid</th><th>Sak</th><th>Printer</th><th>Problem</th><th>Steg</th><th>Dysesjekk</th></tr></thead><tbody>';
+  rows.forEach(function(r){h+='<tr><td>'+esc(SLOTS[r.i]||'–')+'</td><td>'+esc(r.no)+(r.nw?'<span class="new">NY</span>':'')+'</td><td>'+esc(r.pr)+'</td><td>'+esc(r.sy)+'</td><td>'+r.n+'</td><td>'+esc(r.x)+'</td></tr>'});
+  h+='</tbody></table></div>';
+  if(S.booked)h+='<p style="margin-top:14px"><button class="btn dark auto" data-act="printPdf">Åpne PDF for ny sak</button></p>';}
+ if(A.tab==='guider'){var sym=SYMPTOMS.filter(function(x){return x.id===A.sym})[0];if(A.idx>=sym.steps.length)A.idx=0;var st=sym.steps[A.idx];
+  h+='<p style="margin:0 0 4px;color:var(--mut)">Rediger tekst og steg uten kode. Endringer vises med en gang for kunden og i Lenas svar.</p><div class="two"><label>Problem<select data-act="adminSym">'+SYMPTOMS.map(function(x){return '<option value="'+x.id+'"'+(x.id===A.sym?' selected':'')+'>'+x.name+'</option>'}).join('')+'</select></label>'
+  +'<label>Steg<select data-act="adminIdx">'+sym.steps.map(function(x,i){return '<option value="'+i+'"'+(i===A.idx?' selected':'')+'>'+(i+1)+'. '+esc(x.title)+'</option>'}).join('')+'</select></label></div>'
+  +'<label>Tittel<input id="ed-title" type="text" value="'+esc(st.title)+'"></label><label>Tekst<textarea id="ed-text" rows="3">'+esc(st.text)+'</textarea></label>'
+  +'<label>Bilde eller video (beskrivelse)<input id="ed-media" type="text" value="'+esc(st.media)+'"></label><label>Forklaring i enkle ord (Lena bruker denne)<textarea id="ed-why" rows="2">'+esc(st.why||'')+'</textarea></label>'
+  +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn red auto" data-act="guideSave">Lagre endring</button><button class="btn ghost auto" data-act="guideAdd">Legg til steg</button><button class="btn ghost auto" data-act="guideDel"'+(sym.steps.length<2?' disabled':'')+'>Slett steget</button></div>'
+  +(A.msg?'<p class="okbox" style="margin-top:12px" role="status">'+esc(A.msg)+'</p>':'');}
+ if(A.tab==='opp'){var u=A.up;
+  if(u.stage===0)h+='<p style="margin:0 0 12px;color:var(--mut)">Du trenger ikke skrive guidene fra bunnen av. Last opp et dokument du allerede har, så lager Lena et utkast til en guide. Du retter utkastet før det publiseres.</p>'
+   +'<div class="dz" id="dz"><p><b>Slipp et dokument her</b><br>Word, PDF eller notater.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><label class="btn ghost auto" style="display:inline-flex;align-items:center">Velg fil<input type="file" id="fileIn" class="sr" accept=".pdf,.doc,.docx,.txt"></label><button class="btn red auto" data-act="upSample">Bruk eksempel: Rutine for tette dyser.docx</button></div></div>'
+   +(A.pubs.length?'<p style="margin-top:14px;font-size:14px"><strong>Publisert:</strong> '+A.pubs.map(esc).join(', ')+'</p>':'');
+  if(u.stage===1)h+='<h3 class="h3s">Lena leser «'+esc(u.file)+'»</h3><div class="upl" role="status">'+u.msgs.map(function(x){return '<p>'+x+'</p>'}).join('')+'</div>';
+  if(u.stage===2){var d=u.draft;
+   h+='<div class="okbox" style="margin-bottom:12px">Utkast laget fra «'+esc(u.file)+'». Les gjennom og rett før du publiserer. Lena kan ta feil.</div>'
+   +'<label>Tittel<input data-up="title" type="text" value="'+esc(d.title)+'"></label><label>Problemet guiden løser<input data-up="problem" type="text" value="'+esc(d.problem)+'"></label><h3 class="h3s" style="margin-top:16px">Steg</h3>';
+   d.steps.forEach(function(x,i){h+='<div class="dstep"><span class="n">'+(i+1)+'</span><div><label>Tittel<input data-up="t|'+i+'" type="text" value="'+esc(x.t)+'"></label><label>Tekst<textarea data-up="x|'+i+'" rows="2">'+esc(x.x)+'</textarea></label></div><div class="ctl"><button data-act="upMove" data-arg="'+i+'|-1" aria-label="Flytt steg '+(i+1)+' opp"'+(i===0?' disabled':'')+'>↑</button><button data-act="upMove" data-arg="'+i+'|1" aria-label="Flytt steg '+(i+1)+' ned"'+(i===d.steps.length-1?' disabled':'')+'>↓</button><button data-act="upDel" data-arg="'+i+'" aria-label="Slett steg '+(i+1)+'">✕</button></div></div>'});
+   h+='<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn ghost auto" data-act="upAdd">Legg til steg</button><button class="btn red auto" data-act="upPub">Publiser guiden</button><button class="btn ghost auto" data-act="upReset">Avbryt</button></div>';}
+  if(u.stage===3)h+='<div class="okbox" role="status"><strong>Guiden «'+esc(A.pubs[A.pubs.length-1])+'» er publisert (simulert).</strong> Lena kan nå hente stegene når kunder spør om dette.</div><p style="margin-top:12px"><button class="btn dark auto" data-act="upReset">Last opp et nytt dokument</button></p>';}
+ if(A.tab==='kunnskap'){
+  h+='<p style="margin:0 0 4px;color:var(--mut)">Legg til kunnskap Lena kan svare med. I prototypen finner Lena svaret ved hjelp av nøkkelord. I den ekte løsningen lagres dette i kunnskapsbasen.</p>'
+  +'<label>Spørsmål eller tema<input id="kb-q" type="text" placeholder="F.eks. Hvordan rengjør jeg beskyttelsespapiret?"></label><label>Svar fra Renate<textarea id="kb-a" rows="3" placeholder="Skriv svaret slik du ville sagt det til en kunde"></textarea></label><label>Nøkkelord (valgfritt)<input id="kb-k" type="text" placeholder="beskyttelsespapir, rengjøre"></label>'
+  +'<p style="margin-top:12px"><button class="btn red auto" data-act="kbAdd">Legg til i kunnskapsbasen</button></p>'+(A.msg?'<p class="okbox" role="status">'+esc(A.msg)+'</p>':'');
+  h+='<h3 class="h3s" style="margin-top:18px">Lagret kunnskap ('+S.kb.length+')</h3>';
+  h+=S.kb.length?S.kb.map(function(e,i){return '<div class="note"><strong>'+esc(e.q)+'</strong><br>'+esc(e.a)+'<br><button class="lnk" data-act="kbDel" data-arg="'+i+'">Slett</button></div>'}).join(''):'<p style="color:var(--mut)">Ingen oppføringer ennå. Legg til en, og still deretter Lena et spørsmål med samme nøkkelord.</p>';}
+ return h+'</div>';
+}
+function renderAdmin(){if(!A.open)return;var ae=document.activeElement,fk=ae&&ae.getAttribute&&ae.getAttribute('data-act');var el=$('#adm');var sc=$('.adm-b',el)?$('.adm-b',el).scrollTop:0;el.innerHTML=adminHTML();var b=$('.adm-b',el);if(b)b.scrollTop=sc;
+ if(fk&&(fk==='adminSym'||fk==='adminIdx')){var n=$('[data-act="'+fk+'"]',el);if(n)n.focus()}}
+
+function startRead(name){A.up={stage:1,file:name,msgs:['Leser dokumentet …']};renderAdmin();
+ var add=function(t,ms){setTimeout(function(){if(A.up.stage!==1)return;A.up.msgs.push(t);renderAdmin()},ms)};
+ add('Fant problemet: striper og tette dyser.',700);add('Fant 6 steg i rekkefølge.',1400);add('Lager utkast med enkle forklaringer …',2100);
+ setTimeout(function(){if(A.up.stage!==1)return;A.up.stage=2;A.up.draft={title:'Tette dyser: Renates rutine',problem:'Striper eller hull i dysesjekken',steps:[
+  {t:'Ta en dysesjekk',x:'Print en dysesjekk og se om alle linjene er hele.'},
+  {t:'Hoderens inntil to ganger',x:'Kjør én hoderens og ta ny dysesjekk. Gjenta én gang ved behov.'},
+  {t:'Én dyprens',x:'Hjelper ikke vanlig rens, kjører du én dyprens (kraftig rengjøring).'},
+  {t:'Vent et døgn',x:'La printeren stå påslått i ro i 24 timer.'},
+  {t:'Print hele ark i hver farge',x:'Ett A4-ark i cyan, magenta, gul og sort.'},
+  {t:'Ny dysesjekk',x:'Fortsatt hull? Book en tid med Renate.'}]};renderAdmin()},2900);}
+/* ================= HANDLINGER ================= */
+var ACT={
+ openHelp:function(a,t){S.lenaOpen=false;openPanel(t)},
+ openLena:function(a,t){if(!S.open)lastOpener=t;S.lenaOpen=true;if(!S.open){openPanel(t);return}ensureLenaGreeting();focusMode='heading';render()},
+ lenaAsk:function(){S.lenaOpen=true;ensureLenaGreeting();focusMode='heading';render()},
+ lenaBack:function(){S.lenaOpen=false;focusMode='heading';render()},
+ closeHelp:closePanel,
+ dismissTeaser:function(){S.teaserDismissed=true;$('#teaser').hidden=true},
+ tab:function(a){S.tab=a;render()},
+ goTab:function(a){S.lenaOpen=false;nav({tab:a})},
+ model:function(id){var m=MODELS.filter(function(x){return x.id===id})[0];S.fromQR=false;
+  if(id==='ukjent')return nav({model:id,step:'finnModell'});
+  if(!m.sup)return nav({model:id,step:'ustottet'});
+  nav({model:id,step:S.symptom?'tip':nextStepName()});},
+ modelGo:function(id){nav({model:id,fromQR:false,step:S.symptom?'tip':nextStepName()})},
+ general:function(){nav({generalOnly:true,step:S.symptom?'tip':nextStepName()})},
+ bas:function(a){var p=a.split('|'),n={b:S.bas.b,v:S.bas.v};n[p[0]]=p[1];upd({bas:n})},
+ grunnGo:function(){nav({step:'symptom'})},
+ solved0:function(){nav({step:'lost',tried:[{title:'Vedlikeholdsutskrift',ok:true}]})},
+ remindTomorrow:function(){upd({tomorrow:true});toast('Du får et varsel på mobilen i morgen kl. '+S.notifTime+' (simulert).')},
+ waitDone:function(){var c=curStep();S.tried=S.tried.slice(0,S.idx).concat([{title:c.title,ok:null}]);nav({idx:S.idx+1,tomorrow:false})},
+ changeModel:function(){nav({model:null,generalOnly:false,fromQR:false,step:'modell'})},
+ symptom:function(id){nav({symptom:id,dyse:null,idx:0,tried:[],step:'tip'})},
+ solved:function(){var c=curStep();nav({step:'lost',tried:S.tried.slice(0,S.idx).concat([{title:c.title,ok:true}])})},
+ notSolved:function(){var c=curStep();S.tried=S.tried.slice(0,S.idx).concat([{title:c.title,ok:false}]);if(S.idx<stepsOf().length-1){nav({idx:S.idx+1})}else openLenaChat('ask')},
+ toRenate:function(){openLenaChat('renate')},
+ back:function(){var st=S.step;
+  if(st==='symptom')nav({step:'grunn'});
+  else if(st==='finnModell'||st==='ustottet')nav({step:'modell',model:null});
+  else if(st==='grunn')nav({step:'modell'});
+  else if(st==='tip'){if(S.idx>0)nav({idx:S.idx-1});else nav({step:'symptom',idx:0,tried:[]})}},
+ restart:function(){resetFlow();S.lenaOpen=false;nav({})},
+ printPdf:function(){var s=$('#pdfsheet');var html=s?s.outerHTML:pdfSheet();$('#printArea').innerHTML=html;window.print()},
+ logToggle:function(i){var n=S.log.slice();n[i]=!n[i];upd({log:n});renderPhone()},
+ channel:function(c){upd({channel:c})},
+ consent:function(a,t){upd({consent:t.checked})},
+ reminderToggle:function(){upd({reminder:!S.reminder})},
+ deleteData:function(){upd({reminder:false,consent:false,contact:''})},
+ seasonToggle:function(i){var n=S.season.slice();n[i]=!n[i];upd({season:n});renderPhone()},
+ age:function(id){upd({age:id})},
+ inkToggle:function(i){var n=S.ink.slice();n[i]=!n[i];upd({ink:n})},
+ addInk:function(){if(S.inkAdded)upd({inkAdded:false});else{var n=S.ink.slice();n[0]=true;upd({inkAdded:true,ink:n})}if(PR.open)renderProd()},
+ play:function(k){upd({play:S.play===k?null:k})},
+ chip:function(q){if(/snakke med renate/i.test(q)){if(S.typing)return;S.chat.push({who:'user',text:q});lenaTyped(function(){var r=renateOffer();pushLena(r.html,r.actions)})}else sendUser(q)},
+ lenaAct:function(a,t){lenaDo(a,t.getAttribute('data-lab'))},
+ qr:function(a,t){resetFlow();assign({tab:'feil',model:'ecotank',step:'grunn',fromQR:true,lenaOpen:false});openPanel(t)},
+ freq:function(n){upd({freq:+n})},plat:function(p){upd({plat:p})},smsConsent:function(a,t){upd({smsConsent:t.checked})},
+ sendLink:function(){var v=($('#smsnr')||{}).value||'';if(v.replace(/\D/g,'').length<8){toast('Skriv et mobilnummer med 8 siffer.');return}upd({linkSent:true,bkPhone:v})},
+ phoneOpen:function(a,t){P.screen='home';P.tab='rutine';P.settings=false;openPhone(t)},phoneClose:function(){closePhone()},
+ pOpen:function(){P.screen='splash';renderPhone();clearTimeout(P.t);P.t=setTimeout(function(){if(P.open&&P.screen==='splash'){P.screen='app';P.tab='rutine';renderPhone()}},1300)},
+ pHome:function(){clearTimeout(P.t);P.screen='home';P.settings=false;renderPhone()},
+ pTab:function(a){P.tab=a;renderPhone()},pSet:function(){P.settings=true;renderPhone()},pSetClose:function(){P.settings=false;renderPhone()},
+ pTime:function(a){S.notifTime=a;renderPhone();if(S.open)render()},pNotif:function(){S.notifOn=!S.notifOn;renderPhone()},
+ pDone:function(){var n=S.log.slice();n[n.length-1]=true;S.log=n;renderPhone()},pUndo:function(){var n=S.log.slice();n[n.length-1]=false;S.log=n;renderPhone()},
+ pSim:function(){var m=$('#phmsg');if(!S.notifOn){m.textContent='Varsler er slått av i innstillingene i appen. Slå dem på for å se varselet.';return}clearTimeout(P.t);P.settings=false;P.screen='lock';renderPhone()},
+ pFromNotif:function(){P.screen='app';P.tab='rutine';renderPhone()},
+ pHelp:function(a,t){closePhone();if(a==='renate'){if(!S.open)openPanel($('#fab'));openLenaChat('renate')}else{S.lenaOpen=false;S.tab='feil';if(!S.open)openPanel($('#fab'));else render()}},
+ prodOpen:function(a,t){openProd(t)},prodClose:function(){closeProd()},
+ upSample:function(){startRead('Rutine for tette dyser.docx')},
+ upAdd:function(){A.up.draft.steps.push({t:'Nytt steg',x:'Skriv teksten her.'});renderAdmin()},
+ upDel:function(a){A.up.draft.steps.splice(+a,1);renderAdmin()},
+ upMove:function(a){var p=a.split('|'),i=+p[0],j=i+(+p[1]),st=A.up.draft.steps;if(j<0||j>=st.length)return;var x=st[i];st[i]=st[j];st[j]=x;renderAdmin()},
+ upPub:function(){A.pubs.push(A.up.draft.title||'Ny guide');A.up.stage=3;renderAdmin()},
+ upReset:function(){A.up={stage:0};renderAdmin()},
+ adminOpen:function(a,t){lastOpener=t;A.open=true;A.msg='';$('#adminwrap').hidden=false;renderAdmin();$('#atitle').focus()},
+ adminClose:function(){A.open=false;$('#adminwrap').hidden=true;if(lastOpener&&lastOpener.focus)lastOpener.focus()},
+ adminTab:function(a){A.tab=a;A.msg='';renderAdmin()},
+ guideSave:function(){var sym=SYMPTOMS.filter(function(x){return x.id===A.sym})[0],st=sym.steps[A.idx];
+  st.title=$('#ed-title').value||st.title;st.text=$('#ed-text').value;st.media=$('#ed-media').value;st.why=$('#ed-why').value;
+  A.msg='Lagret. Endringen vises nå i kundens guide for «'+sym.name+'».';renderAdmin();if(S.open)render();},
+ guideAdd:function(){var sym=SYMPTOMS.filter(function(x){return x.id===A.sym})[0];sym.steps.push({title:'Nytt steg',text:'Skriv hva kunden skal gjøre.',media:'Bilde · [Legg til bilde eller video]',why:''});A.idx=sym.steps.length-1;A.msg='Nytt steg lagt til. Fyll ut og lagre.';renderAdmin()},
+ guideDel:function(){var sym=SYMPTOMS.filter(function(x){return x.id===A.sym})[0];if(sym.steps.length>1){sym.steps.splice(A.idx,1);A.idx=0;A.msg='Steget er slettet.';renderAdmin();if(S.open)render()}},
+ kbAdd:function(){var q=$('#kb-q').value.trim(),a=$('#kb-a').value.trim(),k=$('#kb-k').value.trim();
+  if(!q||!a){A.msg='Fyll ut både spørsmål og svar.';renderAdmin();return}
+  S.kb.push({q:q,a:a,k:k});A.msg='Lagt til. Lena bruker svaret neste gang noen spør om dette.';renderAdmin()},
+ kbDel:function(i){S.kb.splice(+i,1);A.msg='';renderAdmin()}
+};
+document.addEventListener('click',function(e){var t=e.target.closest('[data-act]');if(!t||t.tagName==='SELECT'||t.tagName==='OPTION')return;
+ var a=t.getAttribute('data-act');if(ACT[a]){var arg=t.getAttribute('data-arg');ACT[a](arg===null?'':arg,t,e)}});
+document.addEventListener('change',function(e){var t=e.target;
+ if(t.id==='fileIn'&&t.files&&t.files[0]){startRead(t.files[0].name);return}
+ if(t.getAttribute('data-act')==='adminSym'){A.sym=t.value;A.idx=0;A.msg='';renderAdmin()}
+ else if(t.getAttribute('data-act')==='adminIdx'){A.idx=+t.value;A.msg='';renderAdmin()}});
+document.addEventListener('input',function(e){var t=e.target;
+ if(t.id==='chatin')S.draft=t.value;else if(t.id==='contact')S.contact=t.value;
+ else if(t.getAttribute&&t.getAttribute('data-bk'))S.bkPhone=t.value;
+ else if(t.id==='smsnr')S.bkPhone=t.value;
+ else if(t.getAttribute&&t.getAttribute('data-up')&&A.up&&A.up.draft){var k=t.getAttribute('data-up').split('|'),d=A.up.draft;if(k[0]==='title')d.title=t.value;else if(k[0]==='problem')d.problem=t.value;else if(d.steps[+k[1]])d.steps[+k[1]][k[0]]=t.value}});
+document.addEventListener('toggle',function(e){var d=e.target;if(d&&d.getAttribute&&d.getAttribute('data-how'))S.how[d.getAttribute('data-how')]=d.open},true);
+document.addEventListener('dragover',function(e){if(e.target.closest&&e.target.closest('#dz'))e.preventDefault()});
+document.addEventListener('drop',function(e){if(e.target.closest&&e.target.closest('#dz')){e.preventDefault();var f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];startRead(f?f.name:'Dokument.docx')}});
+document.addEventListener('submit',function(e){if(e.target.id==='chatform'){e.preventDefault();sendUser($('#chatin').value)}});
+document.addEventListener('keydown',function(e){
+ if(e.key==='Escape'){if(PR.open)closeProd();else if(P.open){if(P.settings){P.settings=false;renderPhone()}else closePhone()}else if(A.open)ACT.adminClose();else if(S.open)closePanel();return}
+ if(e.target.getAttribute&&e.target.getAttribute('role')==='tab'&&e.target.closest('#tabs')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
+  var ix=TABS.map(function(t){return t[0]}).indexOf(S.tab),n=(ix+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length;S.tab=TABS[n][0];render();$('#tab-'+S.tab).focus();e.preventDefault();return}
+ if(e.key==='Tab'&&(S.open||A.open||P.open||PR.open)){var box=PR.open?$('#prodbox'):P.open?$('#phbox'):A.open?$('#adm'):$('.panel');var f=[].slice.call(box.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(function(x){return !x.disabled&&x.offsetParent!==null});
+  if(!f.length)return;var first=f[0],last=f[f.length-1];
+  if(e.shiftKey&&(document.activeElement===first||!box.contains(document.activeElement))){last.focus();e.preventDefault()}
+  else if(!e.shiftKey&&document.activeElement===last){first.focus();e.preventDefault()}}
+});
+
+/* ================= START ================= */
+$('#pgrid').innerHTML=PRODUCTS.map(function(p){return '<article class="pcard"><div class="pimg" aria-hidden="true"><div style="background:'+p.sw+'"></div></div><p class="st">'+p.stock+'</p><h2>'+p.name+'</h2><p style="margin:0;font-weight:700">'+p.price+'</p></article>'}).join('');
+$('#mainnav').innerHTML=NAV.map(function(n){return '<a href="#"'+(n[2]?' class="sm"':'')+(n[0]==='Julevarer 🎄'?'':'')+'>'+n[0]+(n[1]?'<svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 3.5l3 3 3-3"/></svg>':'')+'</a>'}).join('');
+buildTabs();
+render();
+setInterval(function(){if(P.open)[].forEach.call(document.querySelectorAll('.sbt,.lock .clk'),function(x){x.textContent=clk()})},20000);
+try{var qp=new URLSearchParams(location.search).get('qr');if(qp==='ecotank'){ACT.qr('',$('#fab'))}}catch(err){}
+setTimeout(function(){if(!S.open&&!S.teaserDismissed){$('#teaser').hidden=false;setTimeout(function(){if(!S.open)$('#teaser').hidden=true},16000)}},3500);
+})();
+</script>
+</body>
+</html>
+</body></html>

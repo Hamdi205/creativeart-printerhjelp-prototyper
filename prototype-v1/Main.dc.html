@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<title>CreativeArt med Printerhjelp</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#ffffff}
+*{box-sizing:border-box}
+button{font:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.45}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #C8102E;outline-offset:2px}
+a{color:#1d1c20}a:hover{color:#B00E28}
+</style>
+</helmet>
+<div style="font-family: 'DM Sans', system-ui, sans-serif; color: #1d1c20; background: #ffffff; min-width: 0; font-size: 16px; line-height: 1.5; position: relative">
+
+<sc-if value="{{showRibbon}}" hint-placeholder-val="{{ true }}">
+<div style="background: #f5f3ef; color: #5d5e60; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; text-align: center; padding: 6px 16px; border-bottom: 1px solid #e4e2de">Prototype · IS-219 Gruppe 5 · Printerhjelp som tillegg til CreativeArt.no</div>
+</sc-if>
+
+<div style="background: #C8102E; color: #ffffff; text-align: center; padding: 10px 16px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase">Skap personlige halloweentrykk for å skape den perfekte halloweenstemningen!</div>
+
+<header style="border-bottom: 1px solid #e4e2de">
+<div style="max-width: 1280px; margin: 0 auto; padding: 18px clamp(16px, 4vw, 40px); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap">
+<a href="#" style="font-family: Archivo, sans-serif; font-weight: 900; font-size: 30px; letter-spacing: -.02em; color: #C8102E; text-decoration: none">CreativeArt<span style="color: #1d1c20">.no</span></a>
+<div style="display: flex; gap: 6px; align-items: center">
+<button aria-label="Søk" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1d1c20; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg></button>
+<button aria-label="Konto" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1d1c20; display: grid; place-items: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></button>
+<button aria-label="Handlekurv" style="width: 44px; height: 44px; border: 0; background: transparent; color: #1d1c20; display: grid; place-items: center; position: relative"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"></path><path d="M9 8V6a3 3 0 016 0v2"></path></svg><span style="position: absolute; top: 4px; right: 2px; background: #C8102E; color: #ffffff; font-size: 11px; font-weight: 700; border-radius: 10px; min-width: 18px; height: 18px; line-height: 18px; text-align: center; padding: 0 4px">{{cartCount}}</span></button>
+</div>
+</div>
+<nav aria-label="Hovedmeny" style="max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px) 12px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase">
+<a href="#" style="text-decoration: none; padding: 8px 0">Nyheter</a>
+<a href="#" style="text-decoration: none; padding: 8px 0">Tilbake på lager</a>
+<a href="#" style="text-decoration: none; padding: 8px 0; border-bottom: 2px solid #C8102E">Halloween</a>
+<a href="#" style="text-decoration: none; padding: 8px 0">Høstvarer</a>
+<a href="#" style="text-decoration: none; padding: 8px 0">Julevarer</a>
+<a href="#" style="text-decoration: none; padding: 8px 0">Forhåndsbestillinger</a>
+<a href="#" style="text-decoration: none; padding: 8px 0">Vinyl</a>
+<a href="#" style="text-decoration: none; padding: 8px 0">Sublimering</a>
+<a href="#" style="text-decoration: none; padding: 8px 0">Varmepresser</a>
+<a href="#" style="text-decoration: none; padding: 8px 0">Tilbehør</a>
+<a href="#" style="text-decoration: none; padding: 8px 0">Crazy corner</a>
+</nav>
+</header>
+
+<main style="max-width: 1280px; margin: 0 auto; padding: 22px clamp(16px, 4vw, 40px) 64px">
+<p style="margin: 0 0 14px; font-size: 13px; color: #5d5e60"><a href="#" style="color: #5d5e60">Hjem</a> / Halloween</p>
+<h1 style="margin: 0 0 8px; font-family: Archivo, sans-serif; font-weight: 900; font-size: clamp(32px, 4.5vw, 46px); letter-spacing: -.02em; line-height: 1.05">Halloween</h1>
+<p style="margin: 0 0 24px; max-width: 640px; color: #3d3d40">Lag litt personlig magi til mystiske eventyr med disse produktene! Perfekt til <strong>knask eller knep</strong>.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; border: 1px solid #f0c3ca; background: #fdf3f4; border-radius: 10px; padding: 12px 16px; margin-bottom: 22px">
+<div style="display: flex; gap: 12px; align-items: center; flex: 1 1 380px; min-width: 0">
+<span style="width: 40px; height: 40px; flex: none; border-radius: 50%; background: #C8102E; color: #ffffff; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M7 14h10v7H7z"></path></svg></span>
+<p style="margin: 0; font-size: 15px"><strong>Stripete eller feil farger på printen?</strong> <span style="color: #3d3d40">Fiks det selv med Printerhjelp – Renate er der hvis du står fast.</span></p>
+</div>
+<button onClick="{{openHelp}}" style="background: #C8102E; color: #ffffff; border: 0; border-radius: 999px; font-weight: 700; min-height: 44px; padding: 0 18px">Åpne Printerhjelp</button>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px">
+<button style="min-height: 44px; padding: 0 16px; border: 1px solid #c9c5be; background: #ffffff; border-radius: 6px; font-weight: 700">Filter</button>
+<div style="display: flex; gap: 12px; align-items: center"><span style="font-size: 14px; color: #5d5e60">36 produkter</span><button style="min-height: 44px; padding: 0 16px; border: 1px solid #c9c5be; background: #ffffff; border-radius: 6px; font-weight: 700">Sorter: Utvalgte</button></div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 28px 20px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="8">
+<article style="display: flex; flex-direction: column; gap: 6px">
+<div aria-hidden="true" style="aspect-ratio: 1 / 1; background: #f5f3ef; border-radius: 6px; display: grid; place-items: center; padding: 22%">
+<div style="width: 100%; height: 100%; background: {{p.swatch}}; border-radius: 3px; box-shadow: 6px 6px 0 rgba(0,0,0,.08)"></div>
+</div>
+<p style="margin: 4px 0 0; font-size: 12px; font-weight: 700; color: #2f6b3a; text-transform: uppercase; letter-spacing: .04em">{{p.stock}}</p>
+<h2 style="margin: 0; font-size: 15px; font-weight: 500; line-height: 1.35">{{p.name}}</h2>
+<p style="margin: 0; font-weight: 700">{{p.price}}</p>
+</article>
+</sc-for>
+</div>
+</main>
+
+<footer style="background: #1d1c20; color: #e8e6e3">
+<div style="max-width: 1280px; margin: 0 auto; padding: 36px clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between">
+<div style="flex: 1 1 360px; min-width: 0">
+<p style="margin: 0 0 6px; font-family: Archivo, sans-serif; font-weight: 900; font-size: 22px; color: #ffffff">CreativeArt.no</p>
+<p style="margin: 0; max-width: 460px">Tusen takk for at du besøkte oss i CreativeArt.no!</p>
+</div>
+<nav aria-label="Bunnmeny" style="display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; flex: 1 1 360px">
+<a href="#" style="color: #e8e6e3">Søk</a>
+<a href="#" style="color: #e8e6e3">Gavekort</a>
+<a href="#" style="color: #e8e6e3">Kontakt oss</a>
+<button onClick="{{openHelp}}" style="background: transparent; border: 0; padding: 0; color: #ffffff; text-decoration: underline; font-size: 14px">Printerhjelp</button>
+<a href="#" style="color: #e8e6e3">Fraktbetingelser</a>
+<a href="#" style="color: #e8e6e3">Kjøpsbetingelser</a>
+<a href="#" style="color: #e8e6e3">Personvernerklæring</a>
+</nav>
+</div>
+</footer>
+
+<sc-if value="{{closed}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{openHelp}}" style="position: fixed; right: 20px; bottom: 20px; z-index: 20; background: #C8102E; color: #ffffff; border: 0; border-radius: 999px; font-weight: 700; min-height: 56px; padding: 0 22px 0 16px; display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 28px rgba(200,16,46,.35)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M7 14h10v7H7z"></path></svg>Printerhjelp</button>
+</sc-if>
+
+<sc-if value="{{open}}" hint-placeholder-val="{{ false }}">
+<div style="position: fixed; inset: 0; z-index: 30; display: flex; justify-content: flex-end">
+<button aria-label="Lukk Printerhjelp" onClick="{{closeHelp}}" style="position: absolute; inset: 0; background: rgba(29,28,32,.45); border: 0; padding: 0; cursor: default"></button>
+<div role="dialog" aria-label="Printerhjelp" style="position: relative; width: 100%; max-width: 520px; height: 100vh; background: #ffffff; display: flex; flex-direction: column; box-shadow: -12px 0 36px rgba(0,0,0,.18)">
+
+<div style="background: #C8102E; color: #ffffff; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none">
+<div>
+<p style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-size: 22px; line-height: 1.1">Printerhjelp</p>
+<p style="margin: 2px 0 0; font-size: 13px; color: #ffe3e7">{{days}} dager til julemarkedene · blekkbytte før sesongen</p>
+</div>
+<button aria-label="Lukk" onClick="{{closeHelp}}" style="width: 44px; height: 44px; flex: none; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); background: transparent; color: #ffffff; display: grid; place-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+
+<div role="tablist" aria-label="Printerhjelp" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid #e4e2de; flex: none">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button role="tab" aria-selected="{{t.active}}" onClick="{{t.pick}}" style="min-height: 50px; border: 0; border-bottom: 3px solid {{t.bd}}; background: #ffffff; color: {{t.fg}}; font-weight: 700; font-size: 13px; padding: 6px 4px">{{t.label}}</button>
+</sc-for>
+</div>
+
+<div style="flex: 1; overflow-y: auto; padding: 20px 18px 28px">
+
+<sc-if value="{{tabFeil}}" hint-placeholder-val="{{ true }}">
+<div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #B00E28">{{phaseLabel}}</p>
+<sc-if value="{{notStart}}" hint-placeholder-val="{{ false }}"><button onClick="{{restart}}" style="background: transparent; border: 0; color: #5d5e60; font-size: 13px; text-decoration: underline; min-height: 32px; padding: 0">Start på nytt</button></sc-if>
+</div>
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; margin-bottom: 18px">
+<sc-for list="{{progressSteps}}" as="p" hint-placeholder-count="5">
+<div style="height: 5px; border-radius: 4px; background: {{p.bg}}"></div>
+</sc-for>
+</div>
+
+<sc-if value="{{isModell}}" hint-placeholder-val="{{ true }}">
+<div>
+<h3 style="margin: 0 0 4px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px">Hvilken printer har du?</h3>
+<p style="margin: 0 0 16px; color: #5d5e60; font-size: 15px">Modellen står på klistremerket med QR-koden på printeren.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{models}}" as="m" hint-placeholder-count="4">
+<button onClick="{{m.pick}}" style="text-align: left; background: #ffffff; border: 2px solid {{m.bd}}; border-radius: 12px; padding: 14px; min-height: 92px; display: flex; flex-direction: column; gap: 4px; color: #1d1c20">
+<span style="font-weight: 700">{{m.name}}</span>
+<span style="font-size: 13px; color: #5d5e60">{{m.sub}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSymptom}}" hint-placeholder-val="{{ false }}">
+<div>
+<h3 style="margin: 0 0 4px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px">Hva ser du på printen?</h3>
+<p style="margin: 0 0 16px; color: #5d5e60; font-size: 15px">Velg bildet som ligner mest.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{symptoms}}" as="s" hint-placeholder-count="5">
+<button onClick="{{s.pick}}" style="text-align: left; background: #ffffff; border: 2px solid {{s.bd}}; border-radius: 12px; padding: 8px 8px 12px; display: flex; flex-direction: column; gap: 6px; color: #1d1c20">
+<svg viewBox="0 0 160 110" width="100%" role="img" aria-label="Eksempel: {{s.name}}" style="display: block; border-radius: 8px">
+<rect width="160" height="110" rx="8" fill="#F6EFE6"></rect>
+<g opacity="{{s.fade}}">
+<circle cx="80" cy="48" r="34" fill="{{s.c2}}"></circle>
+<path d="M80 72 C58 58 50 46 56 36 C62 26 76 28 80 38 C84 28 98 26 104 36 C110 46 102 58 80 72 Z" fill="{{s.c1}}"></path>
+<rect x="44" y="90" width="72" height="5" rx="2.5" fill="{{s.c3}}"></rect>
+<rect x="56" y="99" width="48" height="4" rx="2" fill="{{s.c3}}" opacity=".5"></rect>
+</g>
+<g opacity="{{s.stripeOp}}" fill="#F6EFE6">
+<rect x="0" y="30" width="160" height="3"></rect>
+<rect x="0" y="45" width="160" height="2"></rect>
+<rect x="0" y="58" width="160" height="4"></rect>
+<rect x="0" y="74" width="160" height="2"></rect>
+</g>
+<rect width="160" height="110" rx="8" fill="#E2BE2C" opacity="{{s.yellowOp}}"></rect>
+<rect width="160" height="110" rx="8" fill="#F6EFE6" opacity="{{s.blank}}"></rect>
+</svg>
+<span style="font-weight: 700; font-size: 15px; padding: 0 4px">{{s.name}}</span>
+<span style="font-size: 13px; color: #5d5e60; padding: 0 4px">{{s.hint}}</span>
+</button>
+</sc-for>
+<button onClick="{{toRenate}}" style="background: #f5f3ef; border: 2px dashed #c9c5be; border-radius: 12px; padding: 12px; color: #1d1c20; font-weight: 700; font-size: 14px">Noe annet? Send til Renate</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isDyse}}" hint-placeholder-val="{{ false }}">
+<div>
+<h3 style="margin: 0 0 4px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px">Ta en dysesjekk og sammenlign</h3>
+<p style="margin: 0 0 16px; color: #5d5e60; font-size: 15px">Et lite testmønster printeren lager selv. Det viser om noen dyser er tette. Hvilket ligner ditt?</p>
+<div style="display: grid; gap: 10px">
+<sc-for list="{{dyseOptions}}" as="d" hint-placeholder-count="3">
+<button onClick="{{d.pick}}" style="text-align: left; background: #ffffff; border: 2px solid {{d.bd}}; border-radius: 12px; padding: 12px; display: flex; gap: 14px; align-items: center; color: #1d1c20">
+<div aria-hidden="true" style="flex: none; background: #fbfaf7; border: 1px solid #ece9e3; border-radius: 8px; padding: 10px; display: flex; gap: 8px">
+<sc-for list="{{d.cols}}" as="c" hint-placeholder-count="4">
+<div style="display: flex; gap: 2px; align-items: flex-start; height: 28px">
+<sc-for list="{{c.bars}}" as="b" hint-placeholder-count="8">
+<div style="width: 2px; height: 16px; margin-top: {{b.mt}}; background: {{b.bg}}"></div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<span style="display: flex; flex-direction: column"><span style="font-weight: 700">{{d.name}}</span><span style="font-size: 13px; color: #5d5e60">{{d.hint}}</span></span>
+</button>
+</sc-for>
+</div>
+<p style="margin: 14px 0 0; font-size: 14px; color: #3d3d40"><strong>Vet du ikke hvordan?</strong> Se video: Slik printer du en dysesjekk (0:45). <span style="color: #5d5e60">[Opptak fra Renate]</span></p>
+</div>
+</sc-if>
+
+<sc-if value="{{isGuide}}" hint-placeholder-val="{{ false }}">
+<div>
+<div style="background: #FDECEE; color: #8A0B1F; border-radius: 10px; padding: 10px 12px; margin-bottom: 14px; font-size: 14px"><strong>Sannsynlig årsak:</strong> {{cause}}</div>
+<p style="margin: 0 0 4px; font-size: 13px; color: #5d5e60">Steg {{stepNum}} av {{stepTotal}} · {{symptomName}}</p>
+<h3 style="margin: 0 0 8px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px; line-height: 1.2">{{curTitle}}</h3>
+<p style="margin: 0 0 14px; color: #3d3d40">{{curText}}</p>
+<div style="aspect-ratio: 16 / 9; background: #1d1c20; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #ffffff; padding: 12px; text-align: center; margin-bottom: 16px">
+<span style="width: 52px; height: 52px; border-radius: 50%; background: #C8102E; color: #ffffff; display: grid; place-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></span>
+<span style="font-weight: 700; font-size: 14px">{{curMedia}}</span>
+<span style="font-size: 12px; color: #d9d7d4">[Bilde og kort video fra Renate]</span>
+</div>
+<p style="margin: 0 0 10px; font-weight: 700">Løste det seg?</p>
+<div style="display: grid; gap: 8px">
+<button onClick="{{solved}}" style="background: #C8102E; color: #ffffff; border: 0; border-radius: 999px; font-weight: 700; min-height: 48px">Ja, det løste seg!</button>
+<button onClick="{{notSolved}}" style="background: #1d1c20; color: #ffffff; border: 0; border-radius: 999px; font-weight: 700; min-height: 48px">{{nextLabel}}</button>
+<button onClick="{{toRenate}}" style="background: transparent; color: #1d1c20; border: 1px solid #d9d6d0; border-radius: 999px; font-weight: 700; min-height: 46px">Send til Renate nå</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isLost}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #C8102E; display: grid; place-items: center; color: #ffffff"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-size: 26px">Printeren er klar!</h3>
+<p style="margin: 0; color: #3d3d40">Godt jobbet – du fikset det selv. Løsningen er lagret, så Renate kan gjøre guiden bedre for neste kunde.</p>
+<button onClick="{{goVedl}}" style="width: 100%; background: #1d1c20; color: #ffffff; border: 0; border-radius: 999px; font-weight: 700; min-height: 48px">Få påminnelse hver 14. dag</button>
+<button onClick="{{closeHelp}}" style="width: 100%; background: transparent; color: #1d1c20; border: 1px solid #d9d6d0; border-radius: 999px; font-weight: 700; min-height: 46px">Tilbake til butikken</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isSak}}" hint-placeholder-val="{{ false }}">
+<div>
+<h3 style="margin: 0 0 4px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 22px">Renate tar over herfra</h3>
+<p style="margin: 0 0 14px; color: #5d5e60; font-size: 15px">Saken er ferdig utfylt. Velg en tid – du slipper å forklare alt på nytt.</p>
+<div style="background: #fbfaf7; border: 1px solid #e4e2de; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #1d1c20; padding-bottom: 8px; margin-bottom: 10px">
+<span style="font-family: Archivo, sans-serif; font-weight: 900; font-size: 15px">Sak CA-2611-0147</span>
+<span style="font-size: 11px; font-weight: 700; background: #C8102E; color: #ffffff; padding: 2px 8px; border-radius: 4px">PDF</span>
+</div>
+<p style="margin: 0; font-size: 14px"><span style="color: #5d5e60">Printer:</span> <strong>{{sideModel}}</strong></p>
+<p style="margin: 0; font-size: 14px"><span style="color: #5d5e60">Symptom:</span> <strong>{{sideSymptom}}</strong></p>
+<p style="margin: 0 0 6px; font-size: 14px"><span style="color: #5d5e60">Dysesjekk:</span> <strong>{{sideDyse}}</strong></p>
+<sc-if value="{{hasTried}}" hint-placeholder-val="{{ true }}">
+<ul style="margin: 0; padding-left: 18px; font-size: 13px; color: #3d3d40">
+<sc-for list="{{tried}}" as="t" hint-placeholder-count="2"><li>{{t.title}} – {{t.result}}</li></sc-for>
+</ul>
+</sc-if>
+</div>
+<p style="margin: 0 0 8px; font-weight: 700">Velg en tid</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{slots}}" as="sl" hint-placeholder-count="6">
+<button onClick="{{sl.pick}}" aria-pressed="{{sl.selected}}" style="min-height: 48px; border-radius: 10px; border: 2px solid {{sl.bd}}; background: {{sl.bg}}; color: {{sl.fg}}; font-weight: 700; font-size: 13px; padding: 6px">{{sl.label}}</button>
+</sc-for>
+</div>
+<p style="margin: 8px 0 14px; font-size: 12px; color: #5d5e60">Eksempeltider.</p>
+<button onClick="{{confirm}}" disabled="{{noSlot}}" style="width: 100%; background: #C8102E; color: #ffffff; border: 0; border-radius: 999px; font-weight: 700; min-height: 50px">Send saken og book tid</button>
+</div>
+</sc-if>
+
+<sc-if value="{{isBooket}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 12px; align-items: flex-start">
+<span style="width: 56px; height: 56px; border-radius: 50%; background: #1d1c20; display: grid; place-items: center; color: #ffffff"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"></path></svg></span>
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 900; font-size: 24px">Booket: {{slotLabel}}</h3>
+<p style="margin: 0; color: #3d3d40">Renate har fått saken som PDF med alt du har prøvd, og tar kontakt på tiden du valgte.</p>
+<button onClick="{{closeHelp}}" style="width: 100%; background: transparent; color: #1d1c20; border: 1px solid #d9d6d0; border-radius: 999px; font-weight: 700; min-height: 46px">Tilbake til butikken</button>
+</div>
+</sc-if>
+
+<sc-if value="{{showBack}}" hint-placeholder-val="{{ false }}">
+<button onClick="{{back}}" style="margin-top: 14px; background: transparent; border: 0; color: #1d1c20; font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Tilbake</button>
+</sc-if>
+
+<sc-if value="{{showCase}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 18px; background: #1d1c20; color: #ffffff; border-radius: 12px; padding: 14px 16px">
+<p style="margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #ffb3bf">Saken din fylles ut automatisk</p>
+<p style="margin: 0; font-size: 14px">{{sideModel}} · {{sideSymptom}} · {{sideDyse}} · {{triedCount}} steg prøvd</p>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{tabVedl}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<div>
+<h3 style="margin: 0 0 4px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px">Rutinen hver 14. dag</h3>
+<ol style="margin: 8px 0 14px; padding-left: 20px; display: grid; gap: 4px; font-size: 15px">
+<li>Slå på printeren og print en dysesjekk</li>
+<li>Hele linjer? Print et testark med alle farger</li>
+<li>Hull i mønsteret? Kjør én hoderens og sjekk igjen</li>
+<li>Kryss av i loggen</li>
+</ol>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px">
+<sc-for list="{{logCells}}" as="c" hint-placeholder-count="12">
+<button onClick="{{c.toggle}}" aria-pressed="{{c.done}}" aria-label="{{c.aria}}" style="min-height: 44px; border-radius: 8px; border: 2px solid {{c.bd}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 11px; font-weight: 700; padding: 2px">{{c.label}}</button>
+</sc-for>
+</div>
+<p style="margin: 10px 0 0; font-size: 14px"><strong style="color: #B00E28">{{streak}} ganger på rad.</strong> {{streakText}}</p>
+</div>
+<div style="border-top: 1px solid #efece7; padding-top: 18px; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px">Påminnelse</h3>
+<div role="radiogroup" aria-label="Kanal" style="display: flex; gap: 8px">
+<sc-for list="{{channels}}" as="ch" hint-placeholder-count="2">
+<button role="radio" aria-checked="{{ch.selected}}" onClick="{{ch.pick}}" style="flex: 1; min-height: 44px; border-radius: 999px; border: 2px solid {{ch.bd}}; background: {{ch.bg}}; color: {{ch.fg}}; font-weight: 700">{{ch.label}}</button>
+</sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 14px">{{channelField}}
+<input type="text" placeholder="{{channelPlaceholder}}" style="font: inherit; font-weight: 400; min-height: 46px; border: 1px solid #c9c5be; border-radius: 10px; padding: 0 12px"></label>
+<sc-if value="{{reminderOff}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{reminderToggle}}" style="background: #C8102E; color: #ffffff; border: 0; border-radius: 999px; font-weight: 700; min-height: 48px">Slå på påminnelse</button>
+</sc-if>
+<sc-if value="{{reminderOn}}" hint-placeholder-val="{{ false }}">
+<div style="background: #E3F1E6; color: #1f5130; border-radius: 10px; padding: 12px 14px; font-size: 14px">
+<strong>Påminnelse er på ({{channelLabel}}).</strong> Neste varsel: {{nextReminder}}. <button onClick="{{reminderToggle}}" style="background: transparent; border: 0; padding: 0; color: #1f5130; text-decoration: underline; font-weight: 700; font-size: 14px">Slå av</button>
+</div>
+</sc-if>
+</div>
+<div style="border-top: 1px solid #efece7; padding-top: 18px">
+<h3 style="margin: 0 0 2px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px">Sjekkliste før sesongstart</h3>
+<p style="margin: 0 0 8px; color: #5d5e60; font-size: 14px">{{seasonDone}} av {{seasonTotal}} klart</p>
+<sc-for list="{{seasonItems}}" as="it" hint-placeholder-count="6">
+<button onClick="{{it.toggle}}" aria-pressed="{{it.done}}" style="width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; min-height: 44px; background: transparent; border: 0; border-bottom: 1px solid #efece7; padding: 6px 0; color: #1d1c20; font-size: 15px">
+<span style="width: 22px; height: 22px; flex: none; border-radius: 6px; border: 2px solid {{it.boxBd}}; background: {{it.box}}; display: grid; place-items: center; color: #ffffff"><sc-if value="{{it.done}}" hint-placeholder-val="{{ false }}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></sc-if></span>
+<span style="text-decoration: {{it.deco}}; color: {{it.fg}}">{{it.label}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{tabBlekk}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="background: #FDECEE; color: #8A0B1F; border-radius: 10px; padding: 12px 14px; font-size: 14px"><strong>Alle må over på nytt blekk før julemarkedene.</strong> Den gamle blekkleverandøren er lagt ned.</div>
+<div>
+<h3 style="margin: 0 0 4px; font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px">Hvor gammelt er blekket ditt?</h3>
+<p style="margin: 0 0 10px; color: #5d5e60; font-size: 14px">Blekket holder 12–18 måneder.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ageOptions}}" as="a" hint-placeholder-count="4">
+<button onClick="{{a.pick}}" aria-pressed="{{a.selected}}" style="min-height: 46px; border-radius: 10px; border: 2px solid {{a.bd}}; background: {{a.bg}}; color: {{a.fg}}; font-weight: 700; font-size: 13px; padding: 6px">{{a.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{hasAge}}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 10px; border-radius: 10px; padding: 12px 14px; background: {{ageBg}}; color: {{ageFg}}; font-size: 14px"><strong>{{ageTitle}}.</strong> {{ageText}}</div>
+</sc-if>
+</div>
+<div style="border-top: 1px solid #efece7; padding-top: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px">
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px">Guide: tømme og fylle</h3>
+<span style="font-weight: 700; color: #B00E28; font-size: 14px">{{inkDone}} av {{inkTotal}}</span>
+</div>
+<div style="height: 5px; background: #ece9e3; border-radius: 5px; margin: 10px 0 8px; overflow: hidden"><div style="height: 5px; width: {{inkPct}}; background: #C8102E"></div></div>
+<sc-for list="{{inkSteps}}" as="st" hint-placeholder-count="6">
+<button onClick="{{st.toggle}}" aria-pressed="{{st.done}}" style="width: 100%; display: flex; align-items: flex-start; gap: 12px; text-align: left; background: transparent; border: 0; border-bottom: 1px solid #efece7; padding: 10px 0; color: #1d1c20; min-height: 50px">
+<span style="width: 26px; height: 26px; flex: none; border-radius: 50%; background: {{st.dotBg}}; color: {{st.dotFg}}; display: grid; place-items: center; font-weight: 700; font-size: 12px">{{st.num}}</span>
+<span style="display: flex; flex-direction: column"><span style="font-weight: 700; font-size: 15px; text-decoration: {{st.deco}}">{{st.title}}</span><span style="font-size: 13px; color: #5d5e60">{{st.text}}</span></span>
+</button>
+</sc-for>
+</div>
+<div style="border: 1px solid #e4e2de; border-radius: 12px; padding: 12px 14px; display: flex; gap: 12px; align-items: center">
+<div aria-hidden="true" style="display: flex; gap: 3px; flex: none">
+<span style="width: 12px; height: 36px; border-radius: 3px; background: #00A3D9"></span>
+<span style="width: 12px; height: 36px; border-radius: 3px; background: #D6187F"></span>
+<span style="width: 12px; height: 36px; border-radius: 3px; background: #F2C200"></span>
+<span style="width: 12px; height: 36px; border-radius: 3px; background: #1d1c20"></span>
+</div>
+<div style="flex: 1; min-width: 0"><p style="margin: 0; font-weight: 700; font-size: 14px">Nytt sublimeringsblekk, 4 farger</p><p style="margin: 0; font-size: 13px; color: #5d5e60">[PRIS] kr</p></div>
+<button onClick="{{addInk}}" style="background: #C8102E; color: #ffffff; border: 0; border-radius: 999px; font-weight: 700; min-height: 44px; padding: 0 14px; flex: none; font-size: 14px">{{inkBtn}}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{tabRenate}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 20px">Renate er fortsatt i ryggen</h3>
+<p style="margin: 0; color: #3d3d40; font-size: 15px">Står du fast, booker du en tid. Tips: start i Feilsøking først – da får Renate en ferdig sak med alt du har prøvd.</p>
+<button onClick="{{goFeil}}" style="background: transparent; color: #1d1c20; border: 1px solid #d9d6d0; border-radius: 999px; font-weight: 700; min-height: 44px">Start feilsøkingen</button>
+<sc-if value="{{renateNotBooked}}" hint-placeholder-val="{{ true }}">
+<div style="border-top: 1px solid #efece7; padding-top: 14px">
+<p style="margin: 0 0 8px; font-weight: 700">Book en tid direkte</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{slots}}" as="sl" hint-placeholder-count="6">
+<button onClick="{{sl.pick}}" aria-pressed="{{sl.selected}}" style="min-height: 48px; border-radius: 10px; border: 2px solid {{sl.bd}}; background: {{sl.bg}}; color: {{sl.fg}}; font-weight: 700; font-size: 13px; padding: 6px">{{sl.label}}</button>
+</sc-for>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: 14px; margin-top: 12px">Kort beskrivelse (valgfritt)
+<input type="text" placeholder="F.eks. stripete krus etter blekkbytte" style="font: inherit; font-weight: 400; min-height: 46px; border: 1px solid #c9c5be; border-radius: 10px; padding: 0 12px"></label>
+<button onClick="{{renateConfirm}}" disabled="{{noSlot}}" style="margin-top: 12px; width: 100%; background: #C8102E; color: #ffffff; border: 0; border-radius: 999px; font-weight: 700; min-height: 50px">Book tid</button>
+</div>
+</sc-if>
+<sc-if value="{{renateBooked}}" hint-placeholder-val="{{ false }}">
+<div style="background: #E3F1E6; color: #1f5130; border-radius: 10px; padding: 12px 14px">
+<p style="margin: 0; font-weight: 700">Booket: {{slotLabel}}</p>
+<p style="margin: 2px 0 6px; font-size: 14px">Du får bekreftelse på e-post.</p>
+<button onClick="{{renateReset}}" style="background: transparent; border: 0; padding: 0; color: #1f5130; text-decoration: underline; font-weight: 700; font-size: 14px">Endre tid</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startOpen":{"editor":"boolean","default":false},"julemarked":{"editor":"text","default":"2026-11-21"},"showRibbon":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":1900}}'>
+var RED = '#C8102E';
+var MODELS = [
+  { id: 'ecotank', name: 'Epson EcoTank', sub: 'Konvertert' },
+  { id: 'workforce', name: 'Epson WorkForce', sub: 'Konvertert' },
+  { id: 'sawgrass', name: 'Sawgrass', sub: 'SG500 / SG1000' },
+  { id: 'ukjent', name: 'Vet ikke', sub: 'Vi hjelper deg' }
+];
+var BASE = { c1: '#C8102E', c2: '#F6C9CF', c3: '#1d1c20', fade: 1, stripeOp: 0, yellowOp: 0, blank: 0 };
+function sy(o) { var r = {}; for (var k in BASE) r[k] = BASE[k]; for (var j in o) r[j] = o[j]; return r; }
+var SYMPTOMS = [
+  sy({ id: 'striper', name: 'Striper', hint: 'Lyse linjer på tvers', stripeOp: 1,
+    cause: 'Tette dyser. Det skjer ofte når printeren har stått ubrukt i mer enn 14 dager.',
+    steps: [
+      { title: 'Kjør én hoderens', text: 'Åpne printerverktøyet på PC-en (Vedlikehold › Hoderens). Vent til lampen slutter å blinke.', media: 'Video 0:40 · Hoderens på Windows' },
+      { title: 'Print en ny dysesjekk', text: 'Sammenlign med eksempelbildene. Er alle linjene hele, kan du printe som vanlig.', media: 'Video 0:30 · Slik leser du dysesjekken' },
+      { title: 'Én rens til – så hvile i 12 timer', text: 'Ikke kjør mer enn to rens på rad. La printeren stå over natten og ta en ny dysesjekk.', media: 'Bilde · Hvorfor printeren trenger hvile' },
+      { title: 'Print et testark før du presser', text: 'Sjekk at stripene er borte på papir før du bruker et nytt emne.', media: 'Bilde · Testark med alle farger' }
+    ] }),
+  sy({ id: 'gul', name: 'Gul skygge', hint: 'Gult slør etter pressing', yellowOp: 0.42,
+    cause: 'Ofte gammelt blekk (eldre enn 12–18 måneder), eller for høy varme eller tid på pressen.',
+    steps: [
+      { title: 'Sjekk når blekket ble fylt', text: 'Blekket holder 12–18 måneder. Er det eldre, se fanen Blekkbytte.', media: 'Bilde · Hvor du finner blekkdatoen' },
+      { title: 'Kontroller tid og temperatur', text: 'Bruk innstillingen for ditt emne. Krus: [TEMP] °C i [TID] sekunder.', media: 'Video 0:35 · Riktig innstilling på pressen' },
+      { title: 'Bytt beskyttelsespapir', text: 'Gammelt beskyttelsespapir kan gi gulning. Bruk nytt ark for hver pressing.', media: 'Bilde · Beskyttelsespapir' },
+      { title: 'Testpress på et rest-emne', text: 'Prøv på et emne du ikke skal selge før du fortsetter.', media: 'Bilde · Før og etter' }
+    ] }),
+  sy({ id: 'farger', name: 'Feil farger', hint: 'Stemmer ikke med skjermen', c1: '#2E8B57', c2: '#B9D7F0', c3: '#7A3FA0',
+    cause: 'Feil farge i feil kammer, eller feil fargeoppsett i Photoshop.',
+    steps: [
+      { title: 'Sjekk at fargene står i riktig kammer', text: 'Sammenlign fargen i slangene med merkingen: C, M, Y og K.', media: 'Bilde · Merking av kamrene' },
+      { title: 'Les dysesjekken farge for farge', text: 'Mangler én farge helt, eller er to farger byttet om?', media: 'Video 0:30 · Slik leser du dysesjekken' },
+      { title: 'Sjekk fargeoppsettet i Photoshop', text: 'Vi viser nøyaktig hvor du klikker, med skjermbilder.', media: 'Video 1:10 · Photoshop-oppsett' },
+      { title: 'Print testarket med fargeskala', text: 'Sammenlign med referansearket fra Creative Arts.', media: 'Bilde · Referanseark' }
+    ] }),
+  sy({ id: 'bleke', name: 'Bleke farger', hint: 'Svakt og utvasket', fade: 0.38,
+    cause: 'Ofte printet på feil side av papiret, eller lav kvalitet valgt i utskriften.',
+    steps: [
+      { title: 'Sjekk papirsiden', text: 'Sublimeringspapiret har én lys, glatt side. Det er den som skal printes på.', media: 'Bilde · Riktig side av papiret' },
+      { title: 'Velg høy kvalitet', text: 'I utskriftsvinduet: velg høy kvalitet og riktig papirtype.', media: 'Video 0:40 · Utskriftsinnstillinger' },
+      { title: 'Sjekk blekknivået', text: 'Er noen tanker nesten tomme, fyll på før du printer igjen.', media: 'Bilde · Blekknivå' }
+    ] }),
+  sy({ id: 'blank', name: 'Printer ingenting', hint: 'Arket kommer ut blankt', blank: 0.9,
+    cause: 'Printeren har trolig stått lenge, og dysene er helt tette – eller tankene er tomme.',
+    steps: [
+      { title: 'Sjekk blekknivået i alle fire tankene', text: 'Fyll på hvis noen er under streken.', media: 'Bilde · Blekknivå' },
+      { title: 'Kjør hoderens to ganger', text: 'Ta 10 minutters pause mellom rensene.', media: 'Video 0:40 · Hoderens på Windows' },
+      { title: 'Hvil 12 timer og ta ny dysesjekk', text: 'Kommer det fortsatt ingenting, sender du saken til Renate.', media: 'Bilde · Dysesjekk' }
+    ] })
+];
+var DYSE = [
+  { id: 'hel', name: 'Hele linjer', hint: 'Dysene er åpne', miss: [[], [], [], []] },
+  { id: 'noen', name: 'Noen hull', hint: 'Enkelte linjer mangler', miss: [[2], [5, 6], [], [3]] },
+  { id: 'mange', name: 'Mange hull', hint: 'En farge mangler eller store hull', miss: [[1, 2, 5], [0, 3, 4, 6], [0, 1, 2, 3, 4, 5, 6, 7], [2, 5]] }
+];
+var INK = ['#00A3D9', '#D6187F', '#F2C200', '#1d1c20'];
+var SLOTS = ['Tir 10. nov · 18:00', 'Tir 10. nov · 19:00', 'Ons 11. nov · 18:30', 'Tor 12. nov · 18:00', 'Tor 12. nov · 19:30', 'Fre 13. nov · 12:00'];
+var SEASON = ['Dysesjekk uten hull', 'Blekket er yngre enn 12 måneder', 'Testark printet i alle farger', 'Pressen testet på et rest-emne', 'Nok papir, tape og beskyttelsesark', 'Påminnelse hver 14. dag er på'];
+var INKSTEPS = [
+  { title: 'Bestill nytt blekk', text: 'Fire farger fra den nye leverandøren.' },
+  { title: 'Tøm tankene', text: 'Bruk sprøyten fra startpakken. Legg papir under.' },
+  { title: 'Skyll med rensevæske', text: 'Følg mengden Renate anbefaler for din modell.' },
+  { title: 'Fyll riktig farge i riktig kammer', text: 'Merk kamrene C, M, Y, K før du fyller.' },
+  { title: 'Kjør hoderens og dysesjekk', text: 'Gjenta til alle linjene er hele.' },
+  { title: 'Print testark og logg blekkdato', text: 'Da får du varsel når blekket nærmer seg 12 måneder.' }
+];
+var AGES = [
+  { id: 'a', label: 'Under 6 mnd', tone: 'ok', title: 'Blekket er ferskt', text: 'Men alle må over på nytt blekk før jul – planlegg byttet nå.' },
+  { id: 'b', label: '6–12 mnd', tone: 'warn', title: 'Bytt før julemarkedet', text: 'Ta byttet i god tid før sesongen.' },
+  { id: 'c', label: '12–18 mnd', tone: 'bad', title: 'Nærmer seg grensen', text: 'Gule skygger og feil farger kan dukke opp. Bytt så snart du kan.' },
+  { id: 'd', label: 'Over 18 / vet ikke', tone: 'bad', title: 'Bytt blekket nå', text: 'Gammelt blekk gir gule striper og feil farger.' }
+];
+var TONES = { ok: ['#E3F1E6', '#1f5130'], warn: ['#FDECEE', '#8A0B1F'], bad: ['#F9DADA', '#7d1f1f'] };
+var PRODUCTS = [
+  { name: 'FlexiOne PU, Oransje (30x50 cm)', price: '51,00 kr', stock: '1 på lager', swatch: '#E8711C' },
+  { name: 'FlexiOne PU, Lilla (30x50 cm)', price: '51,00 kr', stock: '1 på lager', swatch: '#6E3FA3' },
+  { name: 'Flexi Puff 3D, Oransje (30x50 cm)', price: '81,00 kr', stock: '5 på lager', swatch: '#F08A33' },
+  { name: 'Flexi Refleks, Gull (30x50 cm)', price: '93,00 kr', stock: '5 på lager', swatch: '#C9A548' },
+  { name: 'Flexi Puff 3D, Mørk Grønn (30x50 cm)', price: '81,00 kr', stock: '3 på lager', swatch: '#24563A' },
+  { name: 'Flexi Premium Glitter, Lys Lilla (30x50 cm)', price: '72,00 kr', stock: '5 på lager', swatch: '#B9A2DE' },
+  { name: 'Flexi Puff 3D, Sort (30x50 cm)', price: '81,00 kr', stock: '4 på lager', swatch: '#1d1c20' },
+  { name: 'Flexi Metallic, Sølv (30x50 cm)', price: '51,00 kr', stock: '4 på lager', swatch: '#C4C6C9' }
+];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = {
+      open: null, tab: 'feil', step: 'modell', model: null, symptom: null, dyse: null, idx: 0, tried: [],
+      slot: null, renateBooked: false,
+      log: [true, true, false, true, true, true, false, true, true, true, true, false],
+      channel: 'sms', reminder: false,
+      season: [true, false, false, false, true, false],
+      age: null, ink: [false, false, false, false, false, false], inkAdded: false
+    };
+  }
+
+  renderVals() {
+    var s = this.state;
+    var self = this;
+    var set = function (o) { self.setState(o); };
+    var isOpen = s.open === null ? !!(this.props.startOpen ?? false) : s.open;
+    var dateStr = this.props.julemarked ?? '2026-11-21';
+    var days = Math.ceil((new Date(dateStr + 'T00:00:00').getTime() - Date.now()) / 86400000);
+    if (!(days >= 0)) days = 0;
+
+    var tabs = [['feil', 'Feilsøking'], ['vedl', 'Vedlikehold'], ['blekk', 'Blekkbytte'], ['renate', 'Renate']].map(function (t) {
+      var on = s.tab === t[0];
+      return { label: t[1], active: on, bd: on ? RED : 'transparent', fg: on ? '#B00E28' : '#5d5e60', pick: function () { set({ tab: t[0] }); } };
+    });
+
+    var model = MODELS.find(function (m) { return m.id === s.model; });
+    var sym = SYMPTOMS.find(function (x) { return x.id === s.symptom; });
+    var dyse = DYSE.find(function (x) { return x.id === s.dyse; });
+    var steps = sym ? sym.steps : [];
+    var cur = steps[s.idx] || { title: '', text: '', media: '' };
+    var pos = { modell: 0, symptom: 1, dyse: 2, guide: 3, lost: 4, sak: 4, booket: 4 }[s.step];
+    var phaseNames = { modell: '1 · Printer', symptom: '2 · Symptom', dyse: '3 · Dysesjekk', guide: '4 · Veiledning', lost: '5 · Løst', sak: '5 · Send til Renate', booket: '5 · Booket' };
+    var progressSteps = [0, 1, 2, 3, 4].map(function (i) { return { bg: i <= pos ? RED : '#ece9e3' }; });
+
+    var models = MODELS.map(function (m) {
+      return { name: m.name, sub: m.sub, bd: s.model === m.id ? RED : '#e4e2de', pick: function () { set({ model: m.id, step: 'symptom' }); } };
+    });
+    var symptoms = SYMPTOMS.map(function (x) {
+      return { name: x.name, hint: x.hint, c1: x.c1, c2: x.c2, c3: x.c3, fade: x.fade, stripeOp: x.stripeOp, yellowOp: x.yellowOp, blank: x.blank,
+        bd: s.symptom === x.id ? RED : '#e4e2de', pick: function () { set({ symptom: x.id, step: 'dyse' }); } };
+    });
+    var dyseOptions = DYSE.map(function (d) {
+      return { name: d.name, hint: d.hint, bd: s.dyse === d.id ? RED : '#e4e2de',
+        cols: INK.map(function (c, ci) {
+          var bars = [];
+          for (var b = 0; b < 8; b++) bars.push({ mt: ((b % 4) * 4) + 'px', bg: d.miss[ci].indexOf(b) >= 0 ? 'transparent' : c });
+          return { bars: bars };
+        }),
+        pick: function () { set({ dyse: d.id, step: 'guide', idx: 0, tried: [] }); } };
+    });
+    var tried = s.tried.map(function (t) { return { title: t.title, result: t.ok ? 'løste problemet' : 'hjalp ikke' }; });
+
+    var back = function () {
+      if (s.step === 'symptom') set({ step: 'modell' });
+      else if (s.step === 'dyse') set({ step: 'symptom' });
+      else if (s.step === 'guide') { if (s.idx > 0) set({ idx: s.idx - 1, tried: s.tried.slice(0, -1) }); else set({ step: 'dyse' }); }
+      else if (s.step === 'sak') set({ step: sym && dyse ? 'guide' : 'symptom' });
+    };
+    var restart = function () { set({ step: 'modell', model: null, symptom: null, dyse: null, idx: 0, tried: [], slot: null }); };
+
+    var slots = SLOTS.map(function (l) {
+      var on = s.slot === l;
+      return { label: l, selected: on, bd: on ? '#1d1c20' : '#e4e2de', bg: on ? '#1d1c20' : '#ffffff', fg: on ? '#ffffff' : '#1d1c20', pick: function () { set({ slot: l }); } };
+    });
+
+    var cells = s.log.map(function (d, i) {
+      var wk = 23 + i * 2, last = i === s.log.length - 1;
+      return { label: last ? 'Nå' : 'U' + wk, done: d, aria: 'Uke ' + wk + (d ? ', gjort' : ', ikke gjort'),
+        bg: d ? RED : '#f5f3ef', fg: d ? '#ffffff' : '#5d5e60', bd: last ? '#1d1c20' : (d ? RED : '#e4e2de'),
+        toggle: function () { var n = s.log.slice(); n[i] = !n[i]; set({ log: n }); } };
+    });
+    var streak = 0;
+    for (var k = s.log[s.log.length - 1] ? s.log.length - 1 : s.log.length - 2; k >= 0 && s.log[k]; k--) streak++;
+
+    var channels = [['sms', 'SMS'], ['epost', 'E-post']].map(function (c) {
+      var on = s.channel === c[0];
+      return { label: c[1], selected: on, bd: on ? '#1d1c20' : '#d9d6d0', bg: on ? '#1d1c20' : '#ffffff', fg: on ? '#ffffff' : '#1d1c20', pick: function () { set({ channel: c[0] }); } };
+    });
+    var seasonItems = SEASON.map(function (l, i) {
+      var d = s.season[i];
+      return { label: l, done: d, box: d ? RED : '#ffffff', boxBd: d ? RED : '#1d1c20', deco: d ? 'line-through' : 'none', fg: d ? '#5d5e60' : '#1d1c20',
+        toggle: function () { var n = s.season.slice(); n[i] = !n[i]; set({ season: n }); } };
+    });
+    var age = AGES.find(function (a) { return a.id === s.age; });
+    var ageOptions = AGES.map(function (a) {
+      var on = s.age === a.id;
+      return { label: a.label, selected: on, bd: on ? '#1d1c20' : '#e4e2de', bg: on ? '#1d1c20' : '#ffffff', fg: on ? '#ffffff' : '#1d1c20', pick: function () { set({ age: a.id }); } };
+    });
+    var inkSteps = INKSTEPS.map(function (st, i) {
+      var d = s.ink[i];
+      return { num: d ? '✓' : String(i + 1), title: st.title, text: st.text, done: d, deco: d ? 'line-through' : 'none',
+        dotBg: d ? RED : '#ece9e3', dotFg: d ? '#ffffff' : '#1d1c20',
+        toggle: function () { var n = s.ink.slice(); n[i] = !n[i]; set({ ink: n }); } };
+    });
+    var inkDone = s.ink.filter(Boolean).length;
+    var seasonDone = s.season.filter(Boolean).length;
+
+    return {
+      showRibbon: this.props.showRibbon ?? true, days: days, cartCount: s.inkAdded ? 1 : 0, products: PRODUCTS,
+      open: isOpen, closed: !isOpen,
+      openHelp: function () { set({ open: true }); }, closeHelp: function () { set({ open: false }); },
+      tabs: tabs, tabFeil: s.tab === 'feil', tabVedl: s.tab === 'vedl', tabBlekk: s.tab === 'blekk', tabRenate: s.tab === 'renate',
+      goVedl: function () { set({ tab: 'vedl' }); }, goFeil: function () { set({ tab: 'feil' }); },
+      phaseLabel: phaseNames[s.step], progressSteps: progressSteps, notStart: s.step !== 'modell',
+      isModell: s.step === 'modell', isSymptom: s.step === 'symptom', isDyse: s.step === 'dyse', isGuide: s.step === 'guide',
+      isLost: s.step === 'lost', isSak: s.step === 'sak', isBooket: s.step === 'booket',
+      showBack: ['symptom', 'dyse', 'guide', 'sak'].indexOf(s.step) >= 0,
+      showCase: ['symptom', 'dyse', 'guide'].indexOf(s.step) >= 0,
+      models: models, symptoms: symptoms, dyseOptions: dyseOptions,
+      cause: sym ? sym.cause : '', symptomName: sym ? sym.name : '',
+      stepNum: s.idx + 1, stepTotal: steps.length, curTitle: cur.title, curText: cur.text, curMedia: cur.media,
+      nextLabel: s.idx + 1 < steps.length ? 'Nei, prøv neste steg' : 'Nei, fortsatt ikke',
+      solved: function () { set({ step: 'lost', tried: s.tried.concat([{ title: cur.title, ok: true }]) }); },
+      notSolved: function () {
+        var t = s.tried.concat([{ title: cur.title, ok: false }]);
+        if (s.idx + 1 < steps.length) set({ idx: s.idx + 1, tried: t }); else set({ step: 'sak', tried: t });
+      },
+      toRenate: function () { set({ step: 'sak' }); },
+      back: back, restart: restart,
+      sideModel: model ? model.name : 'Printer ikke valgt', sideSymptom: sym ? sym.name : 'symptom ikke valgt', sideDyse: dyse ? dyse.name : 'dysesjekk ikke tatt',
+      tried: tried, hasTried: tried.length > 0, triedCount: tried.length,
+      slots: slots, noSlot: !s.slot, slotLabel: s.slot || '',
+      confirm: function () { if (s.slot) set({ step: 'booket' }); },
+      renateBooked: s.renateBooked, renateNotBooked: !s.renateBooked,
+      renateConfirm: function () { if (s.slot) set({ renateBooked: true }); },
+      renateReset: function () { set({ renateBooked: false }); },
+      logCells: cells, streak: streak, streakText: streak >= 3 ? 'Printeren din har det bra.' : 'Kjør rutinen for å holde dysene åpne.',
+      channels: channels, channelLabel: s.channel === 'sms' ? 'SMS' : 'e-post',
+      channelField: s.channel === 'sms' ? 'Mobilnummer' : 'E-postadresse',
+      channelPlaceholder: s.channel === 'sms' ? '[Mobilnummer]' : '[E-postadresse]',
+      reminderOn: s.reminder, reminderOff: !s.reminder,
+      nextReminder: new Date(Date.now() + 14 * 86400000).toLocaleDateString('nb-NO', { weekday: 'long', day: 'numeric', month: 'long' }),
+      reminderToggle: function () { set({ reminder: !s.reminder }); },
+      seasonItems: seasonItems, seasonDone: seasonDone, seasonTotal: SEASON.length,
+      ageOptions: ageOptions, hasAge: !!age, ageTitle: age ? age.title : '', ageText: age ? age.text : '',
+      ageBg: age ? TONES[age.tone][0] : '#ffffff', ageFg: age ? TONES[age.tone][1] : '#1d1c20',
+      inkSteps: inkSteps, inkDone: inkDone, inkTotal: INKSTEPS.length, inkPct: Math.round(inkDone / INKSTEPS.length * 100) + '%',
+      addInk: function () { set({ inkAdded: true, ink: [true].concat(s.ink.slice(1)) }); }, inkBtn: s.inkAdded ? 'Lagt i kurv' : 'Legg i kurv'
+    };
+  }
+}
+</script>
+</body>
+</html>
