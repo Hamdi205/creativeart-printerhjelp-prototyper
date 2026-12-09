@@ -31,12 +31,6 @@ Svar: om lag 49 000 output-tokens, fordelt på 7 forespørsler.
 ### Prompt 1 – 23. nov. 2026 kl. 08:52
 *Vedlegg: `prototype_v2.html`, `Prototype tilbakemeldinger.pdf`*
 
-> ta til deg den nye protoypen basert på tilbakemeldingene fra øyving, kunde og renate. Lag et dokument med pitch som 4 personer kan presenterer
-
-### Prompt 2 – kl. 09:18
-
-> Kan vi gjør den prototypen til en klikkbar delbar lenke
-
 Resultat: `prototype_v2.html` ble publisert som artefakten «Printerhjelp prototype 2.1».
 
 ### Prompt 3 – kl. 09:19
